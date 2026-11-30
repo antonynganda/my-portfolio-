@@ -42,14 +42,16 @@ img {
     display: block;
 }
 
+
+.cursor {
+    animation: blink 0.7s infinite;
+   
 .typing-container {
     font-size: 1.3rem;
     color: #00bcd4;
     font-weight: 600;
 }
-
-.cursor {
-    animation: blink 0.7s infinite;
+   
 }
 
 @keyframes blink {
