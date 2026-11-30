@@ -44,14 +44,19 @@ img {
 
 
 .cursor {
-    animation: blink 0.7s infinite;
-   
-.typing-container {
-    font-size: 1.3rem;
-    color: #00bcd4;
-    font-weight: 600;
+    display: inline-block;
+    width: 3px;
+    height: 1em;
+    background: var(--accent);
+    margin-left: 5px;
+    vertical-align: middle;
+    animation: cursorBlink 0.8s infinite;
 }
-   
+
+@keyframes cursorBlink {
+    50% {
+        opacity: 0;
+    }
 }
 
 @keyframes blink {
