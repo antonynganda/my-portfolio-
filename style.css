@@ -42,10 +42,20 @@ img {
     display: block;
 }
 
-.container {
-    width: 90%;
-    max-width: 1150px;
-    margin: auto;
+.typing-container {
+    font-size: 1.3rem;
+    color: #00bcd4;
+    font-weight: 600;
+}
+
+.cursor {
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
 }
 
 span {
