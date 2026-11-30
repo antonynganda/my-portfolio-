@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Antony Nganda | Software Engineer, Web Designer and Developer based in Nairobi, Kenya.">
-    <meta name="theme-color" content="#080d18">
 
     <title>Antony Nganda | Software Engineer</title>
+
+    <meta name="description" content="Software engineering portfolio showcasing web development, software projects, technical skills and IT solutions.">
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -14,612 +14,361 @@
 <body>
 
     <!-- NAVIGATION -->
-    <header class="header">
-        <nav class="navbar container">
-            <a href="#home" class="logo">Antony<span>.</span></a>
+    <header class="navbar">
+        <a href="#home" class="logo">AN<span>.</span></a>
 
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
         </nav>
     </header>
 
-    <!-- HERO -->
+    <!-- HERO SECTION -->
     <section id="home" class="hero">
-        <div class="container hero-grid">
 
-            <div class="hero-image-area">
-                <div class="image-glow"></div>
+        <canvas id="particles"></canvas>
 
-                <img src="profile.jpg"
-                     alt="Antony Nganda"
-                     class="profile-photo">
+        <div class="hero-content">
 
-                <div class="image-caption">
-                    <span class="status-dot"></span>
-                    <span>Software & Technology</span>
-                </div>
-            </div>
+            <div class="hero-text">
 
-            <div class="hero-content">
-
-                <p class="eyebrow">
-                    HELLO, WELCOME TO MY PORTFOLIO
+                <p class="welcome-text">
+                    WELCOME TO MY PORTFOLIO
                 </p>
 
                 <h1>
-                    Antony <span>Nganda</span>
+                    Hi, I'm <span class="highlight">Antony Nganda</span>
                 </h1>
 
-                <h2>
-                    <span id="typing"></span><span class="cursor">|</span>
-                </h2>
+                <div class="hero-role">
+                    <span>I'm a </span>
+                    <span id="typing"></span>
+                    <span class="cursor"></span>
+                </div>
 
                 <p class="hero-description">
-                    I am passionate about technology, software
-                    development and web design. I enjoy turning
-                    ideas into practical digital experiences,
-                    learning new technologies and building
-                    solutions that solve problems.
+                    A passionate technology enthusiast focused on
+                    developing modern digital solutions, designing
+                    responsive websites and solving technical problems
+                    through innovation and programming.
                 </p>
-
-                <div class="hero-location">
-                    <span>📍 Nairobi, Kenya</span>
-                    <span>🎓 Chuka University</span>
-                </div>
 
                 <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">
-                        Explore My Work
+
+                    <a href="#projects" class="btn-primary">
+                        View Projects
                     </a>
 
-                    <a href="Antony-Nganda-CV.pdf"
-                       class="btn btn-outline"
-                       download>
-                        Download CV ↓
+                    <a href="#contact" class="btn-outline">
+                        Contact Me
                     </a>
+
                 </div>
 
-                <div class="social-links">
+                <div class="hero-socials">
+
                     <a href="https://github.com/antonynganda"
                        target="_blank"
                        rel="noopener noreferrer">
-                        GitHub ↗
+                       GitHub
                     </a>
 
                     <a href="https://www.linkedin.com/in/antony-nganda-94b819296"
                        target="_blank"
                        rel="noopener noreferrer">
-                        LinkedIn ↗
+                       LinkedIn
                     </a>
+
                 </div>
 
             </div>
+
+            <div class="hero-image">
+
+                <div class="image-glow"></div>
+
+                <img src="images/profile.jpg"
+                     alt="Profile portrait"
+                     class="profile-image">
+
+            </div>
+
         </div>
+
     </section>
 
-    <!-- ABOUT -->
+    <!-- ABOUT SECTION -->
     <section id="about" class="section">
-        <div class="container">
 
-            <div class="section-heading">
-                <p class="section-tag">INTRODUCTION</p>
-                <h2>About <span>Me</span></h2>
-                <p class="heading-description">
-                    A little more about my background,
-                    interests and journey in technology.
-                </p>
-            </div>
-
-            <div class="about-grid">
-
-                <div class="about-main">
-                    <h3>Who I Am</h3>
-
-                    <p>
-                        My name is Antony Nganda. I have an
-                        academic background in Computer Science
-                        from Chuka University and a strong interest
-                        in Software Engineering, Web Design,
-                        Web Development and Information Technology.
-                    </p>
-
-                    <p>
-                        I enjoy exploring how technology works,
-                        creating websites, developing software
-                        applications and solving technical problems.
-                        My learning journey involves programming,
-                        databases, computer networks and software
-                        development practices.
-                    </p>
-
-                    <p>
-                        I aim to continually strengthen my technical
-                        foundation, work on meaningful projects and
-                        grow through practical experience,
-                        collaboration and continuous learning.
-                    </p>
-                </div>
-
-                <div class="about-side">
-
-                    <div class="info-card">
-                        <span class="info-icon">🎓</span>
-                        <div>
-                            <h4>Education</h4>
-                            <p>BSc Computer Science</p>
-                            <small>Chuka University</small>
-                        </div>
-                    </div>
-
-                    <div class="info-card">
-                        <span class="info-icon">💻</span>
-                        <div>
-                            <h4>Career Interest</h4>
-                            <p>Software Engineering</p>
-                            <small>Web Development & IT</small>
-                        </div>
-                    </div>
-
-                    <div class="info-card">
-                        <span class="info-icon">📍</span>
-                        <div>
-                            <h4>Location</h4>
-                            <p>Nairobi, Kenya</p>
-                            <small>East Africa</small>
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
+        <div class="section-heading">
+            <p class="section-label">GET TO KNOW ME</p>
+            <h2>About <span class="highlight">Me</span></h2>
         </div>
+
+        <div class="about-content">
+
+            <p>
+                I am a Computer Science graduate with a strong interest
+                in software engineering, web development, networking,
+                cybersecurity and information technology.
+            </p>
+
+            <p>
+                I enjoy building applications, exploring new technologies,
+                improving my programming skills and creating solutions
+                that address real-world challenges.
+            </p>
+
+            <p>
+                My experience includes web development, technical
+                troubleshooting, database concepts, networking,
+                software development and digital systems.
+            </p>
+
+            <p>
+                I am continuously learning, developing my skills
+                and exploring opportunities to contribute to
+                innovative technology projects.
+            </p>
+
+        </div>
+
     </section>
 
-    <!-- SKILLS -->
-    <section id="skills" class="section section-dark">
-        <div class="container">
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="section skills-section">
 
-            <div class="section-heading">
-                <p class="section-tag">TECHNICAL EXPERTISE</p>
-                <h2>My <span>Skills</span></h2>
-                <p class="heading-description">
-                    Technologies, tools and technical areas
-                    I have studied and worked with.
-                </p>
-            </div>
-
-            <div class="skills-grid">
-
-                <div class="skill-category">
-                    <div class="skill-icon">⌨</div>
-                    <h3>Programming</h3>
-
-                    <div class="skill-tags">
-                        <span>Java</span>
-                        <span>C</span>
-                        <span>Python</span>
-                        <span>JavaScript</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <div class="skill-icon">🌐</div>
-                    <h3>Web Development</h3>
-
-                    <div class="skill-tags">
-                        <span>HTML5</span>
-                        <span>CSS3</span>
-                        <span>JavaScript</span>
-                        <span>Responsive Design</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <div class="skill-icon">🗄</div>
-                    <h3>Databases</h3>
-
-                    <div class="skill-tags">
-                        <span>SQL</span>
-                        <span>Database Design</span>
-                        <span>Data Management</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <div class="skill-icon">🖧</div>
-                    <h3>IT & Networking</h3>
-
-                    <div class="skill-tags">
-                        <span>Networking</span>
-                        <span>Troubleshooting</span>
-                        <span>Hardware</span>
-                        <span>Software Support</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <div class="skill-icon">🔐</div>
-                    <h3>Security</h3>
-
-                    <div class="skill-tags">
-                        <span>Cybersecurity Fundamentals</span>
-                        <span>Computer Security</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <div class="skill-icon">🛠</div>
-                    <h3>Tools & Practices</h3>
-
-                    <div class="skill-tags">
-                        <span>GitHub</span>
-                        <span>Software Development</span>
-                        <span>Data Entry</span>
-                        <span>Technical Support</span>
-                    </div>
-                </div>
-
-            </div>
+        <div class="section-heading">
+            <p class="section-label">WHAT I WORK WITH</p>
+            <h2>Technical <span class="highlight">Skills</span></h2>
         </div>
-    </section>
 
-    <!-- EXPERIENCE -->
-    <section id="experience" class="section">
-        <div class="container">
+        <div class="skills-grid">
 
-            <div class="section-heading">
-                <p class="section-tag">MY JOURNEY</p>
-                <h2>Experience & <span>Training</span></h2>
-                <p class="heading-description">
-                    Practical exposure and professional learning.
-                </p>
+            <div class="skill-card">
+                <h3>Programming</h3>
+                <p>Java, Python, C, JavaScript</p>
             </div>
 
-            <div class="timeline">
-
-                <div class="timeline-item">
-
-                    <div class="timeline-marker"></div>
-
-                    <div class="timeline-card">
-
-                        <span class="timeline-date">
-                            June – August
-                        </span>
-
-                        <h3>ICT Attachment</h3>
-
-                        <h4>Huduma Centre, Makueni County, Wote</h4>
-
-                        <p>
-                            Gained practical exposure to ICT support,
-                            computer maintenance, troubleshooting
-                            and digital service assistance within
-                            a public service environment.
-                        </p>
-
-                        <ul>
-                            <li>
-                                Assisted with computer setup,
-                                hardware and software troubleshooting.
-                            </li>
-
-                            <li>
-                                Supported customers with eCitizen
-                                digital services.
-                            </li>
-
-                            <li>
-                                Undertook data entry,
-                                printing and scanning tasks.
-                            </li>
-
-                            <li>
-                                Assisted with networking-related
-                                tasks and connectivity issues.
-                            </li>
-
-                            <li>
-                                Participated in system backup
-                                and basic IT support activities.
-                            </li>
-                        </ul>
-
-                    </div>
-
-                </div>
-
-                <div class="timeline-item">
-
-                    <div class="timeline-marker"></div>
-
-                    <div class="timeline-card">
-
-                        <span class="timeline-date">
-                            University Education
-                        </span>
-
-                        <h3>BSc Computer Science</h3>
-
-                        <h4>Chuka University</h4>
-
-                        <p>
-                            Academic training in computer science,
-                            programming, software development,
-                            databases, computer networks,
-                            information systems and computing
-                            fundamentals.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects" class="section section-dark">
-        <div class="container">
-
-            <div class="section-heading">
-                <p class="section-tag">PORTFOLIO</p>
-                <h2>Featured <span>Projects</span></h2>
-                <p class="heading-description">
-                    Selected software and web development projects.
-                </p>
+            <div class="skill-card">
+                <h3>Web Development</h3>
+                <p>HTML, CSS, JavaScript, Responsive Design</p>
             </div>
 
-            <div class="projects-grid">
+            <div class="skill-card">
+                <h3>Database Management</h3>
+                <p>SQL, MySQL, Database Design</p>
+            </div>
 
-                <!-- PROJECT 1 -->
-                <article class="project-card">
+            <div class="skill-card">
+                <h3>IT Support</h3>
+                <p>Hardware, Software, Troubleshooting</p>
+            </div>
 
-                    <div class="project-top">
-                        <span class="project-number">PROJECT 01</span>
-                        <span class="project-symbol">↗</span>
-                    </div>
+            <div class="skill-card">
+                <h3>Networking</h3>
+                <p>Network Configuration, Connectivity, Network Fundamentals</p>
+            </div>
 
-                    <h3>Feedback Rating System</h3>
+            <div class="skill-card">
+                <h3>Cybersecurity</h3>
+                <p>Security Fundamentals, Data Protection</p>
+            </div>
 
-                    <p>
-                        A web project designed to provide an
-                        interface for users to submit feedback
-                        and ratings. Focuses on interactive
-                        user input and a simple web experience.
-                    </p>
+            <div class="skill-card">
+                <h3>Tools</h3>
+                <p>Git, GitHub, VS Code</p>
+            </div>
 
-                    <div class="project-tags">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                    </div>
-
-                    <a href="https://github.com/antonynganda"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="project-link">
-                        View on GitHub ↗
-                    </a>
-
-                </article>
-
-                <!-- PROJECT 2 -->
-                <article class="project-card">
-
-                    <div class="project-top">
-                        <span class="project-number">PROJECT 02</span>
-                        <span class="project-symbol">↗</span>
-                    </div>
-
-                    <h3>Gate Pass Management System</h3>
-
-                    <p>
-                        A software project aimed at supporting
-                        the management and tracking of gate pass
-                        records through a digital system.
-                    </p>
-
-                    <div class="project-tags">
-                        <span>Software Development</span>
-                        <span>Database</span>
-                    </div>
-
-                    <a href="https://github.com/antonynganda"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="project-link">
-                        View on GitHub ↗
-                    </a>
-
-                </article>
-
-                <!-- PROJECT 3 -->
-                <article class="project-card">
-
-                    <div class="project-top">
-                        <span class="project-number">PROJECT 03</span>
-                        <span class="project-symbol">↗</span>
-                    </div>
-
-                    <h3>Scalable E-Learning Platform</h3>
-
-                    <p>
-                        A final-year project concept focused
-                        on providing an accessible online learning
-                        platform with digital educational
-                        resources and scalable functionality.
-                    </p>
-
-                    <div class="project-tags">
-                        <span>Web Development</span>
-                        <span>Database</span>
-                        <span>Research</span>
-                    </div>
-
-                    <a href="https://github.com/antonynganda"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="project-link">
-                        View on GitHub ↗
-                    </a>
-
-                </article>
-
+            <div class="skill-card">
+                <h3>Software Development</h3>
+                <p>Problem Solving, Application Development</p>
             </div>
 
         </div>
+
     </section>
 
-    <!-- CONTACT -->
-    <section id="contact" class="section contact-section">
-        <div class="container">
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="section projects-section">
 
-            <div class="section-heading">
-                <p class="section-tag">LET'S CONNECT</p>
-                <h2>Get In <span>Touch</span></h2>
-            </div>
+        <div class="section-heading">
+            <p class="section-label">MY WORK</p>
+            <h2>Featured <span class="highlight">Projects</span></h2>
+        </div>
 
-            <div class="contact-box">
+        <div class="projects-grid">
 
-                <h3>Let's talk about technology.</h3>
+            <!-- PROJECT 1 -->
+            <article class="project-card">
+
+                <div class="project-number">01</div>
+
+                <h3>Feedback Rating System</h3>
 
                 <p>
-                    Feel free to connect with me for professional
-                    discussions, collaborations, development
-                    opportunities and technology-related projects.
+                    A web-based system designed to collect user feedback
+                    and ratings through an interactive interface.
+                    It provides a simple way to submit and manage
+                    feedback.
                 </p>
 
-                <div class="contact-grid">
-
-                    <a href="mailto:antonynganda563@gmail.com"
-                       class="contact-card">
-
-                        <span class="contact-icon">✉</span>
-
-                        <div>
-                            <h4>Email</h4>
-                            <p>antonynganda563@gmail.com</p>
-                        </div>
-
-                    </a>
-
-                    <a href="tel:+254742263433"
-                       class="contact-card">
-
-                        <span class="contact-icon">☎</span>
-
-                        <div>
-                            <h4>Phone</h4>
-                            <p>+254742263433</p>
-                        </div>
-
-                    </a>
-
-                    <a href="https://www.linkedin.com/in/antony-nganda-94b819296"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="contact-card">
-
-                        <span class="contact-icon">in</span>
-
-                        <div>
-                            <h4>LinkedIn</h4>
-                            <p>Connect professionally</p>
-                        </div>
-
-                    </a>
-
-                    <a href="https://github.com/antonynganda"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="contact-card">
-
-                        <span class="contact-icon">⌘</span>
-
-                        <div>
-                            <h4>GitHub</h4>
-                            <p>Explore my repositories</p>
-                        </div>
-
-                    </a>
-
+                <div class="project-tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
                 </div>
 
-                <a href="mailto:antonynganda563@gmail.com"
-                   class="btn btn-primary contact-button">
-                    Send Me an Email ↗
+                <div class="project-links">
+                    <a href="https://github.com/antonynganda"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                       GitHub →
+                    </a>
+                </div>
+
+            </article>
+
+            <!-- PROJECT 2 -->
+            <article class="project-card">
+
+                <div class="project-number">02</div>
+
+                <h3>Gate Pass Management System</h3>
+
+                <p>
+                    A digital system concept for managing gate passes,
+                    recording requests and improving the organization
+                    of access approval processes.
+                </p>
+
+                <div class="project-tags">
+                    <span>Software Development</span>
+                    <span>Database</span>
+                    <span>Web Technology</span>
+                </div>
+
+                <div class="project-links">
+                    <a href="https://github.com/antonynganda"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                       GitHub →
+                    </a>
+                </div>
+
+            </article>
+
+            <!-- PROJECT 3 -->
+            <article class="project-card">
+
+                <div class="project-number">03</div>
+
+                <h3>E-Learning Platform</h3>
+
+                <p>
+                    A scalable e-learning platform concept designed
+                    to provide access to educational resources,
+                    learning materials and online learning activities.
+                </p>
+
+                <div class="project-tags">
+                    <span>Web Development</span>
+                    <span>Database</span>
+                    <span>Software Engineering</span>
+                </div>
+
+                <div class="project-links">
+                    <a href="https://github.com/antonynganda"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                       GitHub →
+                    </a>
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- CV SECTION -->
+    <section id="resume" class="section resume-section">
+
+        <div class="resume-content">
+
+            <h2>Interested in my background?</h2>
+
+            <p>
+                Explore my academic background, technical skills,
+                projects and experience through my CV.
+            </p>
+
+            <a href="Antony_Nganda_CV.pdf"
+               class="btn-primary"
+               download>
+               Download CV
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section contact-section">
+
+        <div class="section-heading">
+            <p class="section-label">LET'S CONNECT</p>
+            <h2>Contact <span class="highlight">Me</span></h2>
+        </div>
+
+        <div class="contact-content">
+
+            <p>
+                Interested in collaborating on a project,
+                discussing technology or connecting professionally?
+            </p>
+
+            <p>
+                Reach out through my professional platforms.
+            </p>
+
+            <div class="contact-links">
+
+                <a href="https://github.com/antonynganda"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                   GitHub
+                </a>
+
+                <a href="https://www.linkedin.com/in/antony-nganda-94b819296"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                   LinkedIn
                 </a>
 
             </div>
 
         </div>
+
     </section>
 
     <!-- FOOTER -->
     <footer class="footer">
-        <div class="container footer-content">
 
-            <a href="#home" class="logo">
-                Antony<span>.</span>
-            </a>
+        <p>
+            © <span id="year"></span> Antony Nganda.
+            All rights reserved.
+        </p>
 
-            <p>
-                Software Engineer | Web Designer
-            </p>
+        <p>Designed and developed with passion.</p>
 
-            <p>
-                Nairobi, Kenya
-            </p>
-
-            <p class="copyright">
-                &copy; 2026 Antony Nganda.
-                All rights reserved.
-            </p>
-
-        </div>
     </footer>
 
-    <!-- TYPING ANIMATION -->
-    <script>
+    <script src="script.js"></script>
 
-        const roles = [
-            "Software Engineer",
-            "Web Designer",
-            "Web Developer",
-            "Technology Enthusiast"
-        ];
+</body>
+</html>
 
-        const typingElement =
-            document.getElementById("typing");
-
-        let roleIndex = 0;
-        let charIndex = 0;
-        let deleting = false;
-
-        function typeEffect() {
-
-            const currentRole = roles[roleIndex];
-
-            if (!deleting) {
-
-                typingElement.textContent =
-                    currentRole.substring(0, charIndex + 1);
-
-                charIndex++;
-
-                if (charIndex === currentRole.length) {
-
-                    deleting = true;
-
-                    setTimeout(typeEffect, 1300);
-
-                    return;
-       
