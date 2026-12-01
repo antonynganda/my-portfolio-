@@ -735,3 +735,54 @@ footer {
 .contact-preview-item a {
     color: #2563eb;
 }
+/* ==========================
+   MOBILE DASHBOARD FIX
+========================== */
+
+@media screen and (max-width: 768px) {
+
+    /* Sidebar */
+
+    .sidebar {
+        width: 150px;
+        min-width: 150px;
+    }
+
+    /* Main dashboard content */
+
+    .main-content {
+        margin-left: 150px;
+        width: calc(100% - 150px);
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    /* Prevent cards from overflowing */
+
+    .content-card {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+    }
+
+    /* Forms */
+
+    .content-card input,
+    .content-card textarea,
+    .content-card select,
+    .content-card button {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Long links and text */
+
+    .content-card p,
+    .content-card h2,
+    .content-card h3,
+    .content-card a {
+        overflow-wrap: anywhere;
+    }
+
+}
