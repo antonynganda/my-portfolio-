@@ -727,3 +727,203 @@ if (profileImageFile && adminImagePreview && imageMessage) {
     });
 
 }
+// ============================
+// CONTACT MANAGEMENT
+// ============================
+
+const contactForm = document.getElementById("contactForm");
+
+const contactEmail = document.getElementById("contactEmail");
+
+const contactPhone = document.getElementById("contactPhone");
+
+const contactGithub = document.getElementById("contactGithub");
+
+const contactLinkedin = document.getElementById("contactLinkedin");
+
+const contactMessage = document.getElementById("contactMessage");
+
+const contactPreview = document.getElementById("contactPreview");
+
+
+// Default contact information
+
+const defaultContact = {
+
+    email: "antonynganda563@gmail.com",
+
+    phone: "",
+
+    github: "https://github.com/antonynganda",
+
+    linkedin: "https://www.linkedin.com/in/antony-nganda-94b819296/"
+
+};
+
+
+// Load saved contact information
+
+function getContactInfo() {
+
+    try {
+
+        const saved = localStorage.getItem("antonyContact");
+
+        return saved ? JSON.parse(saved) : defaultContact;
+
+    } catch (error) {
+
+        return defaultContact;
+
+    }
+
+}
+
+
+// Display contact preview
+
+function displayContactInfo() {
+
+    const contact = getContactInfo();
+
+    contactPreview.replaceChildren();
+
+
+    const entries = [
+
+        {
+            label: "Email",
+            value: contact.email,
+            icon: "fa-envelope"
+        },
+
+        {
+            label: "Phone",
+            value: contact.phone,
+            icon: "fa-phone"
+        },
+
+        {
+            label: "GitHub",
+            value: contact.github,
+            icon: "fa-brands fa-github"
+        },
+
+        {
+            label: "LinkedIn",
+            value: contact.linkedin,
+            icon: "fa-brands fa-linkedin"
+        }
+
+    ];
+
+
+    entries.forEach(item => {
+
+        if (!item.value) return;
+
+
+        const card = document.createElement("div");
+
+        card.className = "contact-preview-item";
+
+
+        const icon = document.createElement("i");
+
+        icon.className = item.icon;
+
+
+        const details = document.createElement("div");
+
+
+        const heading = document.createElement("h3");
+
+        heading.textContent = item.label;
+
+
+        const value = document.createElement("p");
+
+        value.textContent = item.value;
+
+
+        details.appendChild(heading);
+
+        details.appendChild(value);
+
+
+        card.appendChild(icon);
+
+        card.appendChild(details);
+
+
+        contactPreview.appendChild(card);
+
+    });
+
+}
+
+
+// Load data into form
+
+function loadContactForm() {
+
+    const contact = getContactInfo();
+
+    contactEmail.value = contact.email || "";
+
+    contactPhone.value = contact.phone || "";
+
+    contactGithub.value = contact.github || "";
+
+    contactLinkedin.value = contact.linkedin || "";
+
+}
+
+
+// Save contact information
+
+contactForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+
+    const contact = {
+
+        email: contactEmail.value.trim(),
+
+        phone: contactPhone.value.trim(),
+
+        github: contactGithub.value.trim(),
+
+        linkedin: contactLinkedin.value.trim()
+
+    };
+
+
+    localStorage.setItem(
+        "antonyContact",
+        JSON.stringify(contact)
+    );
+
+
+    displayContactInfo();
+
+
+    contactMessage.textContent =
+        "Contact information saved successfully!";
+
+
+    setTimeout(() => {
+
+        contactMessage.textContent = "";
+
+    }, 4000);
+
+});
+
+
+// Initialize contact manager
+
+loadContactForm();
+
+displayContactInfo();
