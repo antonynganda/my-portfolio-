@@ -486,3 +486,73 @@ footer {
     margin-top: 15px;
     font-weight: 600;
        }
+/* ==========================
+   PROJECT MANAGER
+========================== */
+
+.project-item {
+    border: 1px solid #e2e8f0;
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 15px;
+    background: #f8fafc;
+}
+
+.project-item h3 {
+    color: #1e293b;
+    margin-bottom: 12px;
+}
+
+.project-item p {
+    color: #64748b;
+    overflow-wrap: anywhere;
+}
+
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.tech-tag {
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.project-links a {
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.delete-project {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.delete-project:hover {
+    background: #b91c1c;
+}
+
+.empty-projects {
+    text-align: center;
+    padding: 30px;
+    color: #94a3b8;
+}
