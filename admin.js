@@ -962,12 +962,13 @@ displayContactInfo();
 // ==============================
 // MOBILE SIDEBAR DRAWER
 // ==============================
+// ==============================
+// RESPONSIVE SIDEBAR
+// ==============================
 
-const sidebar = document.querySelector(".sidebar");
+const sidebar = document.getElementById("sidebar");
 const sidebarBackdrop = document.getElementById("sidebarBackdrop");
-
-// Find the existing hamburger button
-const menuToggle = document.querySelector(".menu-toggle");
+const menuToggle = document.getElementById("menuBtn");
 
 if (sidebar && sidebarBackdrop && menuToggle) {
 
