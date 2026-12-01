@@ -645,3 +645,77 @@ cvFileInput.addEventListener("change", function() {
         "PDF selected for preview. It has not been published.";
 
 });
+// ============================
+// PROFILE IMAGE PREVIEW
+// ============================
+
+const profileImageFile =
+    document.getElementById("profileImageFile");
+
+const adminImagePreview =
+    document.getElementById("adminImagePreview");
+
+const imageMessage =
+    document.getElementById("imageMessage");
+
+
+let selectedImageURL = null;
+
+
+profileImageFile.addEventListener("change", function() {
+
+    imageMessage.textContent = "";
+
+    const file = profileImageFile.files[0];
+
+    if (!file) return;
+
+
+    // Check that the file is an image
+
+    if (!file.type.startsWith("image/")) {
+
+        imageMessage.textContent =
+            "Please select a valid image.";
+
+        profileImageFile.value = "";
+
+        return;
+
+    }
+
+
+    // Limit preview selection to 5 MB
+
+    if (file.size > 5 * 1024 * 1024) {
+
+        imageMessage.textContent =
+            "Image must be smaller than 5 MB.";
+
+        profileImageFile.value = "";
+
+        return;
+
+    }
+
+
+    // Release previous temporary preview
+
+    if (selectedImageURL) {
+
+        URL.revokeObjectURL(selectedImageURL);
+
+    }
+
+
+    // Create temporary preview
+
+    selectedImageURL = URL.createObjectURL(file);
+
+    adminImagePreview.src = selectedImageURL;
+
+
+    imageMessage.textContent =
+        "Image preview updated. It has not been published.";
+
+});
