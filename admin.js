@@ -652,12 +652,12 @@ cvFileInput.addEventListener("change", function() {
 // ============================
 // PROFILE IMAGE SYNCHRONIZATION
 // ============================
+// ============================
+// PROFILE IMAGE SYNCHRONIZATION
+// ============================
 
 const profileImageFile =
     document.getElementById("profileImageFile");
-
-const adminImagePreview =
-    document.getElementById("adminImagePreview");
 
 const overviewProfileImage =
     document.getElementById("overviewProfileImage");
@@ -668,21 +668,16 @@ const imageMessage =
 
 if (
     profileImageFile &&
-    adminImagePreview &&
     overviewProfileImage &&
     imageMessage
 ) {
 
-    // Restore previously saved image
+    // Restore saved image
 
     const savedImage = localStorage.getItem("antonyProfileImage");
 
     if (savedImage) {
-
-        adminImagePreview.src = savedImage;
-
         overviewProfileImage.src = savedImage;
-
     }
 
 
@@ -697,8 +692,6 @@ if (
         if (!file) return;
 
 
-        // Validate file type
-
         if (!file.type.startsWith("image/")) {
 
             imageMessage.textContent =
@@ -710,8 +703,6 @@ if (
 
         }
 
-
-        // Limit file size for browser storage
 
         if (file.size > 2 * 1024 * 1024) {
 
@@ -725,41 +716,29 @@ if (
         }
 
 
-        // Read image
-
         const reader = new FileReader();
 
 
         reader.onload = function() {
 
-            const imageData = reader.result;
-
-
             try {
-
-                // Save image locally
 
                 localStorage.setItem(
                     "antonyProfileImage",
-                    imageData
+                    reader.result
                 );
 
+                // Update ONLY the top profile image
 
-                // Synchronize both pictures
-
-                adminImagePreview.src = imageData;
-
-                overviewProfileImage.src = imageData;
-
+                overviewProfileImage.src = reader.result;
 
                 imageMessage.textContent =
-                    "Profile picture updated and saved locally!";
-
+                    "Profile picture updated successfully!";
 
             } catch (error) {
 
                 imageMessage.textContent =
-                    "Image could not be saved. Try a smaller image.";
+                    "Unable to save image. Try a smaller image.";
 
             }
 
@@ -778,7 +757,7 @@ if (
 
     });
 
-        }
+}
 
 // ============================
 // CONTACT MANAGEMENT
