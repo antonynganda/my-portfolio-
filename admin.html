@@ -486,34 +486,94 @@
 </section>
 
             <!-- CONTACT SECTION -->
-            <section id="contact" class="section">
+            
 
-                <div class="content-card">
-                    <h2>Contact Information</h2>
+<!-- CONTACT MANAGEMENT -->
 
-                    <p>Email: antonynganda563@gmail.com</p>
+<section id="contact" class="section">
 
-                    <p>
-                        LinkedIn:
-                        <a href="https://www.linkedin.com/in/antony-nganda-94b819296/"
-                        target="_blank">
-                        LinkedIn Profile
-                        </a>
-                    </p>
+    <div class="content-card">
 
-                    <p>
-                        GitHub:
-                        <a href="https://github.com/antonynganda"
-                        target="_blank">
-                        GitHub Profile
-                        </a>
-                    </p>
+        <h2>Contact Management</h2>
 
-                </div>
+        <p>Manage your portfolio contact information.</p>
 
-            </section>
+        <form id="contactForm">
+
+            <div class="form-group">
+
+                <label for="contactEmail">Email Address</label>
+
+                <input
+                    type="email"
+                    id="contactEmail"
+                    placeholder="your@email.com"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="contactPhone">Phone Number</label>
+
+                <input
+                    type="tel"
+                    id="contactPhone"
+                    placeholder="Phone number"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="contactGithub">GitHub URL</label>
+
+                <input
+                    type="url"
+                    id="contactGithub"
+                    placeholder="https://github.com/username"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="contactLinkedin">LinkedIn URL</label>
+
+                <input
+                    type="url"
+                    id="contactLinkedin"
+                    placeholder="https://linkedin.com/in/username"
+                >
+
+            </div>
+
+            <button type="submit" class="save-btn">
+
+                <i class="fa-solid fa-save"></i>
+                Save Contact Information
+
+            </button>
+
+        </form>
+
+        <p id="contactMessage" class="success-message"></p>
+
+    </div>
 
 
+    <!-- CONTACT PREVIEW -->
+
+    <div class="content-card">
+
+        <h2>Contact Preview</h2>
+
+        <div id="contactPreview"></div>
+
+    </div>
+
+</section>
             <!-- FOOTER -->
             <footer>
                 <p>© 2026 Antony Nganda | Portfolio Admin System</p>
