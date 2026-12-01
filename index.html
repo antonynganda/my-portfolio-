@@ -1,123 +1,418 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Personal portfolio of a software developer.">
-  <title>My Portfolio | Software Developer</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Antony Nganda - Software Engineer and Web Designer based in Nairobi, Kenya.">
+
+    <title>Antony Nganda | Software Engineer</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <!-- Navigation -->
-  <header class="site-header">
-    <nav class="navbar container" aria-label="Main navigation">
-      <a class="logo" href="#home">Dev<span>Portfolio</span></a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact" class="nav-contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
 
-  <main>
-    <!-- Hero section -->
-    <section class="hero container" id="home">
-      <div class="hero-content">
-        <p class="eyebrow">HELLO, I'M A DEVELOPER</p>
-        <h1>Building digital<br><span>experiences.</span></h1>
-        <p class="hero-description">I create responsive, user-friendly websites and enjoy turning ideas into practical digital solutions.</p>
-        <div class="hero-buttons">
-          <a href="#projects" class="button button-primary">Explore my work</a>
-          <a href="#contact" class="button button-outline">Get in touch</a>
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="navbar">
+            <a href="#home" class="logo">AN<span>.</span></a>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <div class="profile-container">
+                <img src="profile.jpg"
+                     alt="Antony Nganda"
+                     class="profile-photo">
+            </div>
+
+            <p class="intro">Hello, I'm</p>
+
+            <h1>Antony <span>Nganda</span></h1>
+
+            <h2 class="typing-text">
+                <span id="typing"></span>
+            </h2>
+
+            <p class="hero-description">
+                I am passionate about technology, software development,
+                web design and building digital solutions that solve
+                real-world problems.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#projects" class="btn primary-btn">
+                    View My Projects
+                </a>
+
+                <a href="#contact" class="btn secondary-btn">
+                    Contact Me
+                </a>
+
+                <a href="Antony-Nganda-CV.pdf"
+                   class="btn secondary-btn"
+                   download>
+                    Download CV
+                </a>
+
+            </div>
+
         </div>
-      </div>
-      <div class="hero-art" aria-label="Abstract decorative graphic">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="hero-circle"><span>&lt;/&gt;</span></div>
-        <div class="floating-card card-top">HTML · CSS</div>
-        <div class="floating-card card-bottom">Creative coding</div>
-      </div>
+
     </section>
 
-    <!-- About section -->
-    <section class="section container" id="about">
-      <div class="section-heading">
-        <p class="eyebrow">GET TO KNOW ME</p>
-        <h2>About <span>Me</span></h2>
-      </div>
-      <div class="about-content">
-        <div class="about-mark">{ <span>dev</span> }</div>
-        <div>
-          <h3>A curious developer with a passion for technology.</h3>
-          <p>I'm a computer science student and aspiring software developer interested in designing and building useful digital solutions. I enjoy learning new technologies, solving problems, and creating simple, accessible web experiences.</p>
-          <p>My goal is to continue growing my skills and work on projects that make a positive difference.</p>
-        </div>
-      </div>
-    </section>
+    <!-- ABOUT -->
+    <section id="about" class="section">
 
-    <!-- Skills section -->
-    <section class="section section-alt" id="skills">
-      <div class="container">
         <div class="section-heading">
-          <p class="eyebrow">WHAT I WORK WITH</p>
-          <h2>My <span>Skills</span></h2>
+            <p class="section-label">Get to know me</p>
+            <h2>About <span>Me</span></h2>
         </div>
+
+        <div class="about-content">
+
+            <p>
+                My name is Antony Nganda, a Computer Science student
+                at Chuka University with a strong interest in Software
+                Engineering, Web Design and technology.
+            </p>
+
+            <p>
+                I enjoy building websites, developing software,
+                learning new technologies and solving problems
+                through programming.
+            </p>
+
+            <p>
+                I am continuously developing my technical skills
+                and exploring new tools to improve my ability to
+                design, develop and maintain software applications.
+            </p>
+
+            <p>
+                My ambition is to become a skilled software engineer
+                and contribute to innovative projects that make
+                technology useful and accessible.
+            </p>
+
+            <div class="about-details">
+
+                <div class="detail-card">
+                    <strong>Education</strong>
+                    <p>Chuka University</p>
+                </div>
+
+                <div class="detail-card">
+                    <strong>Location</strong>
+                    <p>Nairobi, Kenya</p>
+                </div>
+
+                <div class="detail-card">
+                    <strong>Career</strong>
+                    <p>Software Engineering</p>
+                </div>
+
+                <div class="detail-card">
+                    <strong>Interest</strong>
+                    <p>Web Design & Development</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section skills-section">
+
+        <div class="section-heading">
+            <p class="section-label">My technical abilities</p>
+            <h2>My <span>Skills</span></h2>
+        </div>
+
         <div class="skills-grid">
-          <article class="skill-card"><div class="skill-icon">01</div><h3>HTML5</h3><p>Semantic structure and accessible web content.</p></article>
-          <article class="skill-card"><div class="skill-icon">02</div><h3>CSS3</h3><p>Layouts, responsive styling, and visual design.</p></article>
-          <article class="skill-card"><div class="skill-icon">03</div><h3>JavaScript</h3><p>Fundamentals of interactive web experiences.</p></article>
-          <article class="skill-card"><div class="skill-icon">04</div><h3>Python</h3><p>Programming fundamentals and problem-solving.</p></article>
-          <article class="skill-card"><div class="skill-icon">05</div><h3>SQL</h3><p>Working with data and relational databases.</p></article>
-          <article class="skill-card"><div class="skill-icon">06</div><h3>Networking</h3><p>Computer networks and troubleshooting basics.</p></article>
+
+            <div class="skill-card">
+                <h3>HTML5</h3>
+                <p>Building structured web pages.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>CSS3</h3>
+                <p>Styling and responsive layouts.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>JavaScript</h3>
+                <p>Interactive web experiences.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Java</h3>
+                <p>Programming and application development.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Python</h3>
+                <p>Programming and problem solving.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>C Programming</h3>
+                <p>Programming fundamentals.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>SQL</h3>
+                <p>Database queries and data management.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Networking</h3>
+                <p>Computer networking fundamentals.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Cybersecurity</h3>
+                <p>Security fundamentals.</p>
+            </div>
+
         </div>
-      </div>
+
     </section>
 
-    <!-- Projects section -->
-    <section class="section container" id="projects">
-      <div class="section-heading">
-        <p class="eyebrow">SOME THINGS I'VE BUILT</p>
-        <h2>Featured <span>Projects</span></h2>
-      </div>
-      <div class="projects-grid">
-        <article class="project-card">
-          <div class="project-visual visual-one"><span>01 / WEB APP</span><strong>Feedback<br>Rating System</strong></div>
-          <div class="project-info"><h3>Feedback Rating System</h3><p>A simple system for collecting and displaying user feedback and ratings.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div>
-        </article>
-        <article class="project-card">
-          <div class="project-visual visual-two"><span>02 / MANAGEMENT</span><strong>Gate Pass<br>Management</strong></div>
-          <div class="project-info"><h3>Gate Pass Management System</h3><p>A digital concept for managing and tracking gate pass records.</p><div class="tags"><span>Web</span><span>Database</span><span>Management</span></div></div>
-        </article>
-        <article class="project-card">
-          <div class="project-visual visual-three"><span>03 / LEARNING</span><strong>E-Learning<br>Platform</strong></div>
-          <div class="project-info"><h3>Scalable E-Learning Platform</h3><p>A concept for an online platform that supports digital learning and course access.</p><div class="tags"><span>UI Design</span><span>Web</span><span>Learning</span></div></div>
-        </article>
-      </div>
-    </section>
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
 
-    <!-- Contact section -->
-    <section class="section section-alt" id="contact">
-      <div class="container contact-content">
         <div class="section-heading">
-          <p class="eyebrow">LET'S CONNECT</p>
-          <h2>Contact <span>Me</span></h2>
+            <p class="section-label">My work</p>
+            <h2>Featured <span>Projects</span></h2>
         </div>
-        <p>Have a project idea, opportunity, or question? Feel free to reach out.</p>
-        <a class="button button-primary" href="mailto:your.email@example.com">Send me an email</a>
-        <p class="contact-note">Replace the placeholder email address with your own before publishing.</p>
-      </div>
-    </section>
-  </main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container footer-content">
-      <p>© 2026 My Portfolio. Built with HTML &amp; CSS.</p>
-      <a href="#home">Back to top ↑</a>
-    </div>
-  </footer>
+        <div class="projects-grid">
+
+            <!-- PROJECT 1 -->
+            <div class="project-card">
+
+                <div class="project-number">01</div>
+
+                <h3>Feedback Rating System</h3>
+
+                <p>
+                    A web-based system designed to collect user
+                    feedback and ratings through an interactive
+                    interface.
+                </p>
+
+                <div class="project-tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                </div>
+
+                <a href="https://github.com/antonynganda"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="project-link">
+                    Explore GitHub →
+                </a>
+
+            </div>
+
+            <!-- PROJECT 2 -->
+            <div class="project-card">
+
+                <div class="project-number">02</div>
+
+                <h3>Gate Pass Management System</h3>
+
+                <p>
+                    A software project focused on improving
+                    the management and tracking of gate pass
+                    records.
+                </p>
+
+                <div class="project-tags">
+                    <span>Software</span>
+                    <span>Database</span>
+                </div>
+
+                <a href="https://github.com/antonynganda"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="project-link">
+                    Explore GitHub →
+                </a>
+
+            </div>
+
+            <!-- PROJECT 3 -->
+            <div class="project-card">
+
+                <div class="project-number">03</div>
+
+                <h3>Scalable E-Learning Platform</h3>
+
+                <p>
+                    A final-year project concept aimed at providing
+                    accessible online learning resources and
+                    digital learning experiences.
+                </p>
+
+                <div class="project-tags">
+                    <span>Web Development</span>
+                    <span>Database</span>
+                    <span>Research</span>
+                </div>
+
+                <a href="https://github.com/antonynganda"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="project-link">
+                    Explore GitHub →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact-section">
+
+        <div class="section-heading">
+            <p class="section-label">Get in touch</p>
+            <h2>Contact <span>Me</span></h2>
+        </div>
+
+        <p class="contact-message">
+            I am open to professional connections, learning
+            opportunities, collaborations and discussions
+            about technology and software development.
+        </p>
+
+        <div class="contact-links">
+
+            <a href="mailto:antonynganda563@gmail.com">
+                Email Me
+            </a>
+
+            <a href="tel:+254742263433">
+                Call Me
+            </a>
+
+            <a href="https://www.linkedin.com/in/antony-nganda-94b819296"
+               target="_blank"
+               rel="noopener noreferrer">
+                LinkedIn
+            </a>
+
+            <a href="https://github.com/antonynganda"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            &copy; 2026 Antony Nganda.
+        </p>
+
+        <p>
+            Software Engineer | Web Designer
+        </p>
+
+        <p class="footer-location">
+            Nairobi, Kenya
+        </p>
+
+    </footer>
+
+    <!-- TYPING ANIMATION -->
+    <script>
+
+        const roles = [
+            "Software Engineer",
+            "Web Designer",
+            "Web Developer",
+            "Tech Enthusiast"
+        ];
+
+        let roleIndex = 0;
+        let charIndex = 0;
+        let deleting = false;
+
+        const typingElement =
+            document.getElementById("typing");
+
+        function typeEffect() {
+
+            const currentRole = roles[roleIndex];
+
+            if (!deleting) {
+
+                typingElement.textContent =
+                    currentRole.substring(0, charIndex + 1);
+
+                charIndex++;
+
+                if (charIndex === currentRole.length) {
+
+                    deleting = true;
+
+                    setTimeout(typeEffect, 1200);
+
+                    return;
+                }
+
+            } else {
+
+                typingElement.textContent =
+                    currentRole.substring(0, charIndex - 1);
+
+                charIndex--;
+
+                if (charIndex === 0) {
+
+                    deleting = false;
+
+                    roleIndex =
+                        (roleIndex + 1) % roles.length;
+
+                }
+
+            }
+
+            setTimeout(typeEffect, deleting ? 60 : 100);
+
+        }
+
+        typeEffect();
+
+    </script>
+
 </body>
-</html>
+              </html>
+              
