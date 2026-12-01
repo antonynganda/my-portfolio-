@@ -866,3 +866,30 @@ footer {
     }
 
 }
+/* ==============================
+   MOBILE SIDEBAR BACKDROP
+============================== */
+
+.sidebar-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 1024px) {
+
+    .sidebar-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 9998;
+        display: none;
+    }
+
+    .sidebar-backdrop.active {
+        display: block;
+    }
+
+    .sidebar {
+        z-index: 9999 !important;
+    }
+
+       }
