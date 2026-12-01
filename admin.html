@@ -397,23 +397,57 @@
 </section>
 
             <!-- CV SECTION -->
-            <section id="resume" class="section">
+            
+<!-- CV MANAGEMENT -->
 
-                <div class="content-card">
-                    <h2>CV Management</h2>
+<section id="resume" class="section">
 
-                    <p>
-                        Manage your downloadable CV.
-                    </p>
+    <div class="content-card">
 
-                    <a href="Antony-Nganda-CV.pdf" target="_blank">
-                        <i class="fa-solid fa-file-pdf"></i>
-                        View Current CV
-                    </a>
-                </div>
+        <h2>CV Management</h2>
 
-            </section>
+        <p>View your current CV and select a replacement for preview.</p>
 
+        <div class="cv-preview-card">
+
+            <i class="fa-solid fa-file-pdf cv-icon"></i>
+
+            <div>
+                <h3>Antony-Nganda-CV.pdf</h3>
+                <p>Current CV stored in your portfolio repository.</p>
+            </div>
+
+        </div>
+
+        <a href="Antony-Nganda-CV.pdf"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="cv-link">
+
+            <i class="fa-solid fa-eye"></i>
+            View Current CV
+
+        </a>
+
+        <hr class="section-divider">
+
+        <div class="form-group">
+
+            <label for="cvFile">Select a replacement CV (PDF)</label>
+
+            <input type="file"
+                   id="cvFile"
+                   accept=".pdf,application/pdf">
+
+        </div>
+
+        <p id="cvMessage" class="success-message"></p>
+
+        <div id="cvFilePreview"></div>
+
+    </div>
+
+</section>
 
             <!-- CONTACT SECTION -->
             <section id="contact" class="section">
