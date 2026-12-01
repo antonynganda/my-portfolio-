@@ -645,6 +645,7 @@ cvFileInput.addEventListener("change", function() {
         "PDF selected for preview. It has not been published.";
 
 });
+
 // ============================
 // PROFILE IMAGE PREVIEW
 // ============================
@@ -659,63 +660,70 @@ const imageMessage =
     document.getElementById("imageMessage");
 
 
-let selectedImageURL = null;
+if (profileImageFile && adminImagePreview && imageMessage) {
+
+    profileImageFile.addEventListener("change", function(event) {
+
+        const file = event.target.files[0];
+
+        imageMessage.textContent = "";
+
+        if (!file) return;
 
 
-profileImageFile.addEventListener("change", function() {
+        // Validate image
 
-    imageMessage.textContent = "";
+        if (!file.type.startsWith("image/")) {
 
-    const file = profileImageFile.files[0];
+            imageMessage.textContent =
+                "Please select a valid image file.";
 
-    if (!file) return;
+            profileImageFile.value = "";
 
+            return;
 
-    // Check that the file is an image
-
-    if (!file.type.startsWith("image/")) {
-
-        imageMessage.textContent =
-            "Please select a valid image.";
-
-        profileImageFile.value = "";
-
-        return;
-
-    }
+        }
 
 
-    // Limit preview selection to 5 MB
+        // Limit image size
 
-    if (file.size > 5 * 1024 * 1024) {
+        if (file.size > 5 * 1024 * 1024) {
 
-        imageMessage.textContent =
-            "Image must be smaller than 5 MB.";
+            imageMessage.textContent =
+                "Image must be smaller than 5 MB.";
 
-        profileImageFile.value = "";
+            profileImageFile.value = "";
 
-        return;
+            return;
 
-    }
-
-
-    // Release previous temporary preview
-
-    if (selectedImageURL) {
-
-        URL.revokeObjectURL(selectedImageURL);
-
-    }
+        }
 
 
-    // Create temporary preview
+        // Read image
 
-    selectedImageURL = URL.createObjectURL(file);
-
-    adminImagePreview.src = selectedImageURL;
+        const reader = new FileReader();
 
 
-    imageMessage.textContent =
-        "Image preview updated. It has not been published.";
+        reader.onload = function() {
 
-});
+            adminImagePreview.src = reader.result;
+
+            imageMessage.textContent =
+                "Image preview updated successfully!";
+
+        };
+
+
+        reader.onerror = function() {
+
+            imageMessage.textContent =
+                "Unable to read this image. Try another image.";
+
+        };
+
+
+        reader.readAsDataURL(file);
+
+    });
+
+}
