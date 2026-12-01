@@ -677,3 +677,21 @@ footer {
     border-radius: 10px;
     overflow-wrap: anywhere;
 }
+/* ==========================
+   PROFILE IMAGE MANAGER
+========================== */
+
+.image-preview-container {
+    display: flex;
+    justify-content: center;
+    margin: 25px 0;
+}
+
+.image-preview-container img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #dbeafe;
+    background: #f1f5f9;
+}
