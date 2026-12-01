@@ -246,24 +246,75 @@
 </section>
 
             <!-- PROJECTS SECTION -->
-            <section id="projects" class="section">
+            
+<!-- PROJECT MANAGEMENT -->
+<section id="projects" class="section">
 
-                <div class="content-card">
-                    <h2>Project Management</h2>
+    <div class="content-card">
 
-                    <p>
-                        This section will allow you to add and
-                        manage projects.
-                    </p>
+        <h2>Project Management</h2>
 
-                    <p class="notice">
-                        Project management functionality will be
-                        added in the next step.
-                    </p>
-                </div>
+        <p>Add and manage your portfolio projects.</p>
 
-            </section>
+        <form id="projectForm">
 
+            <div class="form-group">
+                <label for="projectName">Project Name</label>
+                <input type="text" id="projectName"
+                placeholder="e.g. Student Management System" required>
+            </div>
+
+            <div class="form-group">
+                <label for="projectDescription">Description</label>
+                <textarea id="projectDescription" rows="4"
+                placeholder="Describe your project..." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="projectTech">Technologies Used</label>
+                <input type="text" id="projectTech"
+                placeholder="HTML, CSS, JavaScript" required>
+            </div>
+
+            <div class="form-group">
+                <label for="projectGithub">GitHub Link</label>
+                <input type="url" id="projectGithub"
+                placeholder="https://github.com/username/project">
+            </div>
+
+            <div class="form-group">
+                <label for="projectDemo">Live Demo Link</label>
+                <input type="url" id="projectDemo"
+                placeholder="https://example.com">
+            </div>
+
+            <button type="submit" class="save-btn">
+                <i class="fa-solid fa-plus"></i>
+                Add Project
+            </button>
+
+        </form>
+
+        <p id="projectMessage" class="success-message"></p>
+
+    </div>
+
+
+    <!-- SAVED PROJECTS -->
+
+    <div class="content-card">
+
+        <h2>My Projects</h2>
+
+        <div id="projectsList">
+
+            <p>Loading projects...</p>
+
+        </div>
+
+    </div>
+
+</section>
 
             <!-- SKILLS SECTION -->
             <section id="skills" class="section">
