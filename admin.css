@@ -695,3 +695,43 @@ footer {
     border: 5px solid #dbeafe;
     background: #f1f5f9;
 }
+/* ==========================
+   CONTACT MANAGER
+========================== */
+
+.contact-preview-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 15px;
+    margin-bottom: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+.contact-preview-item i {
+    font-size: 20px;
+    color: #2563eb;
+    width: 25px;
+    text-align: center;
+}
+
+.contact-preview-item div {
+    min-width: 0;
+}
+
+.contact-preview-item h3 {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.contact-preview-item p,
+.contact-preview-item a {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.contact-preview-item a {
+    color: #2563eb;
+}
