@@ -197,24 +197,53 @@
 
 
             <!-- PROFILE SECTION -->
-            <section id="profile" class="section">
+            
+<section id="profile" class="section">
 
-                <div class="content-card">
-                    <h2>Profile Management</h2>
+    <div class="content-card">
 
-                    <p>
-                        This section will allow you to manage your
-                        biography, name and career title.
-                    </p>
+        <h2>Profile Management</h2>
 
-                    <p class="notice">
-                        Profile editing functionality will be added
-                        in the next step.
-                    </p>
-                </div>
+        <p>Edit your portfolio profile information.</p>
 
-            </section>
+        <form id="profileForm">
 
+            <div class="form-group">
+                <label for="adminName">Full Name</label>
+                <input type="text" id="adminName"
+                placeholder="Your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="adminTitle">Career Titles</label>
+                <input type="text" id="adminTitle"
+                placeholder="Software Engineer | Web Designer" required>
+            </div>
+
+            <div class="form-group">
+                <label for="adminEmail">Email</label>
+                <input type="email" id="adminEmail"
+                placeholder="Your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="adminBio">Biography</label>
+                <textarea id="adminBio" rows="5"
+                placeholder="Write your biography"></textarea>
+            </div>
+
+            <button type="submit" class="save-btn">
+                <i class="fa-solid fa-save"></i>
+                Save Profile
+            </button>
+
+        </form>
+
+        <p id="profileMessage" class="success-message"></p>
+
+    </div>
+
+</section>
 
             <!-- PROJECTS SECTION -->
             <section id="projects" class="section">
