@@ -570,3 +570,78 @@ skillForm.addEventListener("submit", function(event) {
 // Initialize skills manager
 
 displaySkills();
+// ============================
+// CV MANAGER
+// ============================
+
+const cvFileInput = document.getElementById("cvFile");
+
+const cvMessage = document.getElementById("cvMessage");
+
+const cvFilePreview = document.getElementById("cvFilePreview");
+
+
+cvFileInput.addEventListener("change", function() {
+
+    cvMessage.textContent = "";
+
+    cvFilePreview.replaceChildren();
+
+    const file = cvFileInput.files[0];
+
+    if (!file) return;
+
+
+    // Validate PDF selection
+
+    if (
+        file.type !== "application/pdf" ||
+        !file.name.toLowerCase().endsWith(".pdf")
+    ) {
+
+        cvMessage.textContent = "Please select a PDF file.";
+
+        cvFileInput.value = "";
+
+        return;
+
+    }
+
+
+    // Preview selected file information
+
+    const preview = document.createElement("div");
+
+    preview.className = "cv-file-preview";
+
+
+    const title = document.createElement("h3");
+
+    title.textContent = "Selected CV";
+
+
+    const filename = document.createElement("p");
+
+    filename.textContent = "Filename: " + file.name;
+
+
+    const filesize = document.createElement("p");
+
+    filesize.textContent =
+        "Size: " + (file.size / 1024).toFixed(1) + " KB";
+
+
+    preview.appendChild(title);
+
+    preview.appendChild(filename);
+
+    preview.appendChild(filesize);
+
+
+    cvFilePreview.appendChild(preview);
+
+
+    cvMessage.textContent =
+        "PDF selected for preview. It has not been published.";
+
+});
