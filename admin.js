@@ -2,14 +2,7 @@
 // ADMIN DASHBOARD JAVASCRIPT
 // ============================
 
-// MOBILE SIDEBAR
 
-const menuBtn = document.getElementById("menuBtn");
-const sidebar = document.getElementById("sidebar");
-
-menuBtn.addEventListener("click", () => {
-    sidebar.classList.toggle("open");
-});
 
 
 // NAVIGATION
@@ -959,39 +952,71 @@ contactForm.addEventListener("submit", function(event) {
 loadContactForm();
 
 displayContactInfo();
+
 // ==============================
-// MOBILE SIDEBAR DRAWER
-// ==============================
-// ==============================
-// RESPONSIVE SIDEBAR
+// RESPONSIVE SIDEBAR FIX
 // ==============================
 
 const sidebar = document.getElementById("sidebar");
 const sidebarBackdrop = document.getElementById("sidebarBackdrop");
 const menuToggle = document.getElementById("menuBtn");
 
-if (sidebar && sidebarBackdrop && menuToggle) {
+if (sidebar && menuToggle) {
 
     function openSidebar() {
         sidebar.classList.add("active");
-        sidebarBackdrop.classList.add("active");
+        sidebar.classList.add("open");
+
+        if (sidebarBackdrop) {
+            sidebarBackdrop.classList.add("active");
+        }
     }
 
     function closeSidebar() {
         sidebar.classList.remove("active");
-        sidebarBackdrop.classList.remove("active");
+        sidebar.classList.remove("open");
+
+        if (sidebarBackdrop) {
+            sidebarBackdrop.classList.remove("active");
+        }
     }
 
-    menuToggle.addEventListener("click", function() {
+    menuToggle.addEventListener("click", function(event) {
+        event.stopPropagation();
 
-        if (sidebar.classList.contains("active")) {
+        if (
+            sidebar.classList.contains("active") ||
+            sidebar.classList.contains("open")
+        ) {
             closeSidebar();
         } else {
             openSidebar();
         }
+    });
+
+    if (sidebarBackdrop) {
+        sidebarBackdrop.addEventListener("click", closeSidebar);
+    }
+
+    // Close sidebar when navigation links are clicked
+    sidebar.querySelectorAll("nav a").forEach(link => {
+        link.addEventListener("click", closeSidebar);
+    });
+
+    // Close sidebar when clicking outside
+    document.addEventListener("click", function(event) {
+
+        if (
+            window.innerWidth <= 768 &&
+            sidebar.classList.contains("active") &&
+            !sidebar.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+            closeSidebar();
+        }
 
     });
 
-    sidebarBackdrop.addEventListener("click", closeSidebar);
-
 }
+
+console.log("Admin Dashboard JavaScript loaded successfully.");
