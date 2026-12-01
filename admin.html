@@ -240,8 +240,44 @@
         </form>
 
         <p id="profileMessage" class="success-message"></p>
+        
 
     </div>
+    <!-- PROFILE IMAGE MANAGER -->
+
+<div class="content-card">
+
+    <h2>Profile Image Manager</h2>
+
+    <p>Select an image to preview it.</p>
+
+    <div class="image-preview-container">
+
+        <img
+            id="adminImagePreview"
+            src="profile.jpg"
+            alt="Profile image preview"
+        >
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="profileImageFile">
+            Select Profile Image
+        </label>
+
+        <input
+            type="file"
+            id="profileImageFile"
+            accept="image/*"
+        >
+
+    </div>
+
+    <p id="imageMessage" class="success-message"></p>
+
+</div>
 
 </section>
 
