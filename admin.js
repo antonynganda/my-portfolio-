@@ -371,3 +371,202 @@ projectForm.addEventListener("submit", function(event) {
 // Initialize project manager
 
 displayProjects();
+// ============================
+// SKILLS MANAGEMENT
+// ============================
+
+const skillForm = document.getElementById("skillForm");
+
+const skillNameInput = document.getElementById("skillName");
+
+const skillCategoryInput = document.getElementById("skillCategory");
+
+const skillsList = document.getElementById("skillsList");
+
+const skillMessage = document.getElementById("skillMessage");
+
+
+// Load skills from browser storage
+
+function getSkills() {
+
+    try {
+        return JSON.parse(localStorage.getItem("antonySkills")) || [];
+    } catch (error) {
+        return [];
+    }
+
+}
+
+
+// Save skills
+
+function saveSkills(skills) {
+
+    localStorage.setItem(
+        "antonySkills",
+        JSON.stringify(skills)
+    );
+
+}
+
+
+// Display skills
+
+function displaySkills() {
+
+    const skills = getSkills();
+
+    skillsList.replaceChildren();
+
+    document.getElementById("skillCount").textContent =
+        skills.length;
+
+
+    if (skills.length === 0) {
+
+        const empty = document.createElement("p");
+
+        empty.className = "empty-projects";
+
+        empty.textContent = "No skills added yet.";
+
+        skillsList.appendChild(empty);
+
+        return;
+
+    }
+
+
+    skills.forEach((skill, index) => {
+
+        const card = document.createElement("div");
+
+        card.className = "skill-item";
+
+
+        // Skill information
+
+        const info = document.createElement("div");
+
+        info.className = "skill-info";
+
+
+        const name = document.createElement("h3");
+
+        name.textContent = skill.name;
+
+
+        const category = document.createElement("span");
+
+        category.className = "skill-category";
+
+        category.textContent = skill.category;
+
+
+        info.appendChild(name);
+
+        info.appendChild(category);
+
+
+        // Delete skill button
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.className = "delete-skill";
+
+        deleteButton.textContent = "Delete";
+
+
+        deleteButton.addEventListener("click", () => {
+
+            if (!confirm("Delete this skill?")) return;
+
+            const updatedSkills = getSkills();
+
+            updatedSkills.splice(index, 1);
+
+            saveSkills(updatedSkills);
+
+            displaySkills();
+
+        });
+
+
+        card.appendChild(info);
+
+        card.appendChild(deleteButton);
+
+        skillsList.appendChild(card);
+
+    });
+
+}
+
+
+// Add new skill
+
+skillForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+
+    const name = skillNameInput.value.trim();
+
+    const category = skillCategoryInput.value;
+
+
+    if (!name || !category) return;
+
+
+    const skills = getSkills();
+
+
+    // Prevent duplicate skill names
+
+    const exists = skills.some(skill =>
+        skill.name.toLowerCase() === name.toLowerCase()
+    );
+
+
+    if (exists) {
+
+        skillMessage.textContent = "This skill already exists.";
+
+        return;
+
+    }
+
+
+    skills.push({
+
+        name: name,
+
+        category: category
+
+    });
+
+
+    saveSkills(skills);
+
+
+    skillForm.reset();
+
+    displaySkills();
+
+
+    skillMessage.textContent = "Skill added successfully!";
+
+
+    setTimeout(() => {
+
+        skillMessage.textContent = "";
+
+    }, 4000);
+
+});
+
+
+// Initialize skills manager
+
+displaySkills();
