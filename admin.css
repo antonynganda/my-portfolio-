@@ -605,3 +605,20 @@ footer {
 .delete-skill:hover {
     background: #b91c1c;
 }
+/* SELECT FIELD */
+
+.form-group select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    background: white;
+    color: #1e293b;
+    outline: none;
+}
+
+.form-group select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
