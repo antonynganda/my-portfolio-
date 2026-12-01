@@ -786,3 +786,19 @@ footer {
     }
 
 }
+/* PROFILE IMAGE INPUT */
+
+#imageManager input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: 1px solid #dbe2ea;
+    border-radius: 10px;
+    background: #f8fafc;
+    box-sizing: border-box;
+}
+
+#imageManager {
+    margin-bottom: 20px;
+}
