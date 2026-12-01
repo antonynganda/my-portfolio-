@@ -959,3 +959,38 @@ contactForm.addEventListener("submit", function(event) {
 loadContactForm();
 
 displayContactInfo();
+// ==============================
+// MOBILE SIDEBAR DRAWER
+// ==============================
+
+const sidebar = document.querySelector(".sidebar");
+const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+// Find the existing hamburger button
+const menuToggle = document.querySelector(".menu-toggle");
+
+if (sidebar && sidebarBackdrop && menuToggle) {
+
+    function openSidebar() {
+        sidebar.classList.add("active");
+        sidebarBackdrop.classList.add("active");
+    }
+
+    function closeSidebar() {
+        sidebar.classList.remove("active");
+        sidebarBackdrop.classList.remove("active");
+    }
+
+    menuToggle.addEventListener("click", function() {
+
+        if (sidebar.classList.contains("active")) {
+            closeSidebar();
+        } else {
+            openSidebar();
+        }
+
+    });
+
+    sidebarBackdrop.addEventListener("click", closeSidebar);
+
+}
