@@ -1,1 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antony Nganda | Portfolio Admin</title>
 
+    <link rel="stylesheet" href="admin.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="admin-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="logo">
+                <h2>AN<span>.</span></h2>
+                <p>Portfolio Admin</p>
+            </div>
+
+            <nav>
+                <a href="#dashboard" class="active">
+                    <i class="fa-solid fa-chart-line"></i> Dashboard
+                </a>
+
+                <a href="#profile">
+                    <i class="fa-solid fa-user"></i> Profile
+                </a>
+
+                <a href="#projects">
+                    <i class="fa-solid fa-folder"></i> Projects
+                </a>
+
+                <a href="#skills">
+                    <i class="fa-solid fa-code"></i> Skills
+                </a>
+
+                <a href="#resume">
+                    <i class="fa-solid fa-file-pdf"></i> Resume
+                </a>
+
+                <a href="#contact">
+                    <i class="fa-solid fa-envelope"></i> Contact
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="index.html">
+                    <i class="fa-solid fa-globe"></i> View Website
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+
+                <button class="menu-btn" id="menuBtn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2>Admin Dashboard</h2>
+                    <p>Welcome to your portfolio control panel.</p>
+                </div>
+
+                <div class="admin-avatar">
+                    AN
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="section">
+
+                <div class="welcome">
+                    <h1>Hello, Antony 👋</h1>
+                    <p>Manage and monitor your software developer portfolio.</p>
+                </div>
+
+                <!-- STATISTICS -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-folder-open"></i>
+                        </div>
+
+                        <h3>Projects</h3>
+                        <h2 id="projectCount">0</h2>
+                        <p>Portfolio projects</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+
+                        <h3>Skills</h3>
+                        <h2 id="skillCount">0</h2>
+                        <p>Technical skills</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                        <h3>Profile</h3>
+                        <h2>Active</h2>
+                        <p>Developer profile</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+
+                        <h3>Website</h3>
+                        <h2>Live</h2>
+                        <p>GitHub Pages</p>
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK ACTIONS -->
+                <div class="content-card">
+
+                    <h2>Quick Actions</h2>
+
+                    <div class="quick-actions">
+
+                        <a href="#projects" class="action">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Add Project</span>
+                        </a>
+
+                        <a href="#profile" class="action">
+                            <i class="fa-solid fa-user-pen"></i>
+                            <span>Edit Profile</span>
+                        </a>
+
+                        <a href="#skills" class="action">
+                            <i class="fa-solid fa-code"></i>
+                            <span>Manage Skills</span>
+                        </a>
+
+                        <a href="#resume" class="action">
+                            <i class="fa-solid fa-file"></i>
+                            <span>Manage CV</span>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROFILE OVERVIEW -->
+                <div class="content-card profile-overview">
+
+                    <div class="profile-image">
+                        <img src="profile.jpg" alt="Antony Nganda">
+                    </div>
+
+                    <div class="profile-details">
+                        <h2>Antony Nganda</h2>
+
+                        <p>
+                            Software Engineer | Web Designer |
+                            IT Support
+                        </p>
+
+                        <p>
+                            BSc Computer Science Graduate
+                            from Chuka University.
+                        </p>
+
+                        <a href="index.html" target="_blank">
+                            View Portfolio
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PROFILE SECTION -->
+            <section id="profile" class="section">
+
+                <div class="content-card">
+                    <h2>Profile Management</h2>
+
+                    <p>
+                        This section will allow you to manage your
+                        biography, name and career title.
+                    </p>
+
+                    <p class="notice">
+                        Profile editing functionality will be added
+                        in the next step.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- PROJECTS SECTION -->
+            <section id="projects" class="section">
+
+                <div class="content-card">
+                    <h2>Project Management</h2>
+
+                    <p>
+                        This section will allow you to add and
+                        manage projects.
+                    </p>
+
+                    <p class="notice">
+                        Project management functionality will be
+                        added in the next step.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- SKILLS SECTION -->
+            <section id="skills" class="section">
+
+                <div class="content-card">
+                    <h2>Skills Management</h2>
+
+                    <p>
+                        Manage the skills displayed on your portfolio.
+                    </p>
+
+                    <p class="notice">
+                        Skills management functionality will be
+                        added in the next step.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- CV SECTION -->
+            <section id="resume" class="section">
+
+                <div class="content-card">
+                    <h2>CV Management</h2>
+
+                    <p>
+                        Manage your downloadable CV.
+                    </p>
+
+                    <a href="Antony-Nganda-CV.pdf" target="_blank">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        View Current CV
+                    </a>
+                </div>
+
+            </section>
+
+
+            <!-- CONTACT SECTION -->
+            <section id="contact" class="section">
+
+                <div class="content-card">
+                    <h2>Contact Information</h2>
+
+                    <p>Email: antonynganda563@gmail.com</p>
+
+                    <p>
+                        LinkedIn:
+                        <a href="https://www.linkedin.com/in/antony-nganda-94b819296/"
+                        target="_blank">
+                        LinkedIn Profile
+                        </a>
+                    </p>
+
+                    <p>
+                        GitHub:
+                        <a href="https://github.com/antonynganda"
+                        target="_blank">
+                        GitHub Profile
+                        </a>
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer>
+                <p>© 2026 Antony Nganda | Portfolio Admin System</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script src="admin.js"></script>
+
+</body>
+  </html>
