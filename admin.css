@@ -556,3 +556,52 @@ footer {
     padding: 30px;
     color: #94a3b8;
 }
+/* ==========================
+   SKILLS MANAGER
+========================== */
+
+.skill-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #f8fafc;
+}
+
+.skill-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.skill-info h3 {
+    font-size: 16px;
+    color: #1e293b;
+}
+
+.skill-category {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    width: fit-content;
+}
+
+.delete-skill {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.delete-skill:hover {
+    background: #b91c1c;
+}
