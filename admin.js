@@ -649,6 +649,9 @@ cvFileInput.addEventListener("change", function() {
 // ============================
 // PROFILE IMAGE PREVIEW
 // ============================
+// ============================
+// PROFILE IMAGE SYNCHRONIZATION
+// ============================
 
 const profileImageFile =
     document.getElementById("profileImageFile");
@@ -656,11 +659,34 @@ const profileImageFile =
 const adminImagePreview =
     document.getElementById("adminImagePreview");
 
+const overviewProfileImage =
+    document.getElementById("overviewProfileImage");
+
 const imageMessage =
     document.getElementById("imageMessage");
 
 
-if (profileImageFile && adminImagePreview && imageMessage) {
+if (
+    profileImageFile &&
+    adminImagePreview &&
+    overviewProfileImage &&
+    imageMessage
+) {
+
+    // Restore previously saved image
+
+    const savedImage = localStorage.getItem("antonyProfileImage");
+
+    if (savedImage) {
+
+        adminImagePreview.src = savedImage;
+
+        overviewProfileImage.src = savedImage;
+
+    }
+
+
+    // Select new image
 
     profileImageFile.addEventListener("change", function(event) {
 
@@ -671,12 +697,12 @@ if (profileImageFile && adminImagePreview && imageMessage) {
         if (!file) return;
 
 
-        // Validate image
+        // Validate file type
 
         if (!file.type.startsWith("image/")) {
 
             imageMessage.textContent =
-                "Please select a valid image file.";
+                "Please select a valid image.";
 
             profileImageFile.value = "";
 
@@ -685,12 +711,12 @@ if (profileImageFile && adminImagePreview && imageMessage) {
         }
 
 
-        // Limit image size
+        // Limit file size for browser storage
 
-        if (file.size > 5 * 1024 * 1024) {
+        if (file.size > 2 * 1024 * 1024) {
 
             imageMessage.textContent =
-                "Image must be smaller than 5 MB.";
+                "Image must be smaller than 2 MB.";
 
             profileImageFile.value = "";
 
@@ -706,10 +732,36 @@ if (profileImageFile && adminImagePreview && imageMessage) {
 
         reader.onload = function() {
 
-            adminImagePreview.src = reader.result;
+            const imageData = reader.result;
 
-            imageMessage.textContent =
-                "Image preview updated successfully!";
+
+            try {
+
+                // Save image locally
+
+                localStorage.setItem(
+                    "antonyProfileImage",
+                    imageData
+                );
+
+
+                // Synchronize both pictures
+
+                adminImagePreview.src = imageData;
+
+                overviewProfileImage.src = imageData;
+
+
+                imageMessage.textContent =
+                    "Profile picture updated and saved locally!";
+
+
+            } catch (error) {
+
+                imageMessage.textContent =
+                    "Image could not be saved. Try a smaller image.";
+
+            }
 
         };
 
@@ -717,7 +769,7 @@ if (profileImageFile && adminImagePreview && imageMessage) {
         reader.onerror = function() {
 
             imageMessage.textContent =
-                "Unable to read this image. Try another image.";
+                "Unable to read this image.";
 
         };
 
@@ -726,7 +778,8 @@ if (profileImageFile && adminImagePreview && imageMessage) {
 
     });
 
-}
+        }
+
 // ============================
 // CONTACT MANAGEMENT
 // ============================
