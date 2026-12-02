@@ -76,8 +76,8 @@ if (menuBtn && sidebar) {
 const profileRef = doc(db, "portfolio", "profile");
 const contactRef = doc(db, "portfolio", "contact");
 
-const projectsRef = collection(db, "portfolio", "projects");
-const skillsRef = collection(db, "portfolio", "skills");
+const projectsRef = collection(db, "portfolio", "projects", "items");
+const skillsRef = collection(db, "portfolio", "skills", "items");
 
 // =============================================
 // MESSAGE HELPER
