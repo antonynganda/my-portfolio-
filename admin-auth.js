@@ -1,40 +1,18 @@
-
 // =======================================
 // ANTONY NGANDA - ADMIN AUTHENTICATION
 // =======================================
 
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { auth } from "./firebase-config.js";
 
 import {
-    getAuth,
     onAuthStateChanged,
     signOut
-} from
-"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-
-// FIREBASE CONFIGURATION
-
-const firebaseConfig = {
-    apiKey: "AIzaSyAkyEFykoSo6BGJrg6bNrNYkSFEuFLlTF8",
-    authDomain: "antony-portfolio-admin.firebaseapp.com",
-    projectId: "antony-portfolio-admin",
-    storageBucket: "antony-portfolio-admin.firebasestorage.app",
-    messagingSenderId: "996122183482",
-    appId: "1:996122183482:web:b9ad3ff2a80bb4682fb203"
-};
-
-// INITIALIZE FIREBASE
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 // ADMIN ACCOUNT
-
 const ADMIN_EMAIL = "antonynganda563@gmail.com";
 
 // AUTHENTICATION CHECK
-
 onAuthStateChanged(auth, async (user) => {
 
     if (!user) {
@@ -42,35 +20,37 @@ onAuthStateChanged(auth, async (user) => {
         return;
     }
 
-    // Only allow the designated administrator
-
-    if (user.email !== ADMIN_EMAIL) {
-
+    // Only allow the administrator
+    if (
+        user.email !== ADMIN_EMAIL ||
+        !user.emailVerified
+    ) {
         await signOut(auth);
         window.location.replace("login.html");
         return;
     }
 
     // Display administrator email
+    const emailDisplay =
+        document.getElementById("adminEmailDisplay");
 
-    document.getElementById("adminEmailDisplay").textContent =
-        user.email;
+    if (emailDisplay) {
+        emailDisplay.textContent = user.email;
+    }
 
     // Show dashboard
-
     document.body.classList.add("auth-ready");
     document.body.classList.remove("auth-checking");
 
-    // Load existing dashboard JavaScript after authentication
-
+    // Load dashboard JavaScript as a module
     const script = document.createElement("script");
-    script.src = "admin.js";
-    script.onload = () => {
-        console.log("Admin dashboard loaded successfully.");
-    };
+
+    script.type = "module";
+    script.src = "./admin.js";
 
     script.onerror = () => {
         console.error("Could not load admin.js");
+        alert("Dashboard could not load. Please refresh.");
     };
 
     document.body.appendChild(script);
@@ -78,15 +58,14 @@ onAuthStateChanged(auth, async (user) => {
 });
 
 // LOGOUT
+const logoutBtn = document.getElementById("logoutBtn");
 
-document.getElementById("logoutBtn").addEventListener(
-    "click",
-    async () => {
+if (logoutBtn) {
 
-        const button = document.getElementById("logoutBtn");
+    logoutBtn.addEventListener("click", async () => {
 
-        button.disabled = true;
-        button.textContent = "Logging out...";
+        logoutBtn.disabled = true;
+        logoutBtn.textContent = "Logging out...";
 
         try {
 
@@ -97,13 +76,13 @@ document.getElementById("logoutBtn").addEventListener(
 
             console.error("Logout error:", error);
 
-            button.disabled = false;
-            button.textContent = "Logout";
+            logoutBtn.disabled = false;
+            logoutBtn.textContent = "Logout";
 
             alert("Logout failed. Please try again.");
 
         }
 
-    }
-);
+    });
 
+}
