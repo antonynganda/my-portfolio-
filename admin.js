@@ -1,56 +1,102 @@
-// ============================
-// ADMIN DASHBOARD JAVASCRIPT
-// ============================
+// =============================================
+// ANTONY NGANDA - FIRESTORE ADMIN DASHBOARD
+// =============================================
 
+import { db } from "./firebase-config.js";
 
+import {
+    doc,
+    setDoc,
+    collection,
+    addDoc,
+    deleteDoc,
+    onSnapshot,
+    getDocs
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
+// =============================================
+// COMMON ELEMENTS
+// =============================================
 
-// NAVIGATION
+const sidebar = document.getElementById("sidebar");
+const menuBtn = document.getElementById("menuBtn");
+const backdrop = document.getElementById("sidebarBackdrop");
 
-const navLinks = document.querySelectorAll(".sidebar nav a");
+const projectCount = document.getElementById("projectCount");
+const skillCount = document.getElementById("skillCount");
 
-navLinks.forEach(link => {
+// =============================================
+// MOBILE SIDEBAR
+// =============================================
 
-    link.addEventListener("click", () => {
+function closeSidebar() {
+    sidebar?.classList.remove("open", "active");
+    backdrop?.classList.remove("active");
+}
 
-        sidebar.classList.remove("open");
+if (menuBtn && sidebar) {
+    menuBtn.addEventListener("click", (event) => {
+        event.stopPropagation();
 
-        navLinks.forEach(item => {
-            item.classList.remove("active");
-        });
+        sidebar.classList.toggle("open");
+        sidebar.classList.toggle("active");
 
-        link.classList.add("active");
-
+        backdrop?.classList.toggle("active");
     });
 
-});
+    backdrop?.addEventListener("click", closeSidebar);
 
+    document.querySelectorAll(".sidebar nav a").forEach(link => {
+        link.addEventListener("click", () => {
+            document.querySelectorAll(".sidebar nav a").forEach(item => {
+                item.classList.remove("active");
+            });
 
-// DASHBOARD COUNTERS
+            link.classList.add("active");
+            closeSidebar();
+        });
+    });
 
-document.getElementById("projectCount").textContent = "2";
-document.getElementById("skillCount").textContent = "8";
+    document.addEventListener("click", event => {
+        if (
+            window.innerWidth <= 768 &&
+            sidebar.classList.contains("open") &&
+            !sidebar.contains(event.target) &&
+            !menuBtn.contains(event.target)
+        ) {
+            closeSidebar();
+        }
+    });
+}
 
+// =============================================
+// FIRESTORE COLLECTIONS
+// =============================================
 
-// MOBILE OUTSIDE CLICK
+const profileRef = doc(db, "portfolio", "profile");
+const contactRef = doc(db, "portfolio", "contact");
 
-document.addEventListener("click", (event) => {
+const projectsRef = collection(db, "portfolio", "projects");
+const skillsRef = collection(db, "portfolio", "skills");
 
-    if (
-        window.innerWidth <= 768 &&
-        sidebar.classList.contains("open") &&
-        !sidebar.contains(event.target) &&
-        !menuBtn.contains(event.target)
-    ) {
-        sidebar.classList.remove("open");
-    }
+// =============================================
+// MESSAGE HELPER
+// =============================================
 
-});
+function showMessage(element, message, isError = false) {
+    if (!element) return;
 
+    element.textContent = message;
+    element.style.color = isError ? "#dc2626" : "#16a34a";
 
-// ============================
+    setTimeout(() => {
+        element.textContent = "";
+    }, 4000);
+}
+
+// =============================================
 // PROFILE MANAGEMENT
-// ============================
+// =============================================
 
 const profileForm = document.getElementById("profileForm");
 
@@ -61,9 +107,6 @@ const adminBio = document.getElementById("adminBio");
 
 const profileMessage = document.getElementById("profileMessage");
 
-
-// Default profile data
-
 const defaultProfile = {
     name: "Antony Nganda",
     title: "Software Engineer | Web Designer | IT Support",
@@ -71,61 +114,50 @@ const defaultProfile = {
     bio: "BSc Computer Science graduate from Chuka University."
 };
 
+// Load profile in real time
 
-// Load profile from browser storage
-
-function loadProfile() {
-
-    const savedProfile = localStorage.getItem("antonyProfile");
-
-    const profile = savedProfile
-        ? JSON.parse(savedProfile)
+onSnapshot(profileRef, snapshot => {
+    const profile = snapshot.exists()
+        ? snapshot.data()
         : defaultProfile;
 
-    adminName.value = profile.name;
-    adminTitle.value = profile.title;
-    adminEmail.value = profile.email;
-    adminBio.value = profile.bio;
+    if (adminName) adminName.value = profile.name || "";
+    if (adminTitle) adminTitle.value = profile.title || "";
+    if (adminEmail) adminEmail.value = profile.email || "";
+    if (adminBio) adminBio.value = profile.bio || "";
 
-}
-
+}, error => {
+    console.error("Profile loading error:", error);
+    showMessage(profileMessage, "Unable to load profile.", true);
+});
 
 // Save profile
 
-profileForm.addEventListener("submit", function(event) {
-
+profileForm?.addEventListener("submit", async event => {
     event.preventDefault();
 
     const profile = {
         name: adminName.value.trim(),
         title: adminTitle.value.trim(),
         email: adminEmail.value.trim(),
-        bio: adminBio.value.trim()
+        bio: adminBio.value.trim(),
+        updatedAt: new Date().toISOString()
     };
 
-    localStorage.setItem(
-        "antonyProfile",
-        JSON.stringify(profile)
-    );
+    try {
+        await setDoc(profileRef, profile);
 
-    profileMessage.textContent =
-        "Profile saved successfully in this browser!";
+        showMessage(profileMessage, "Profile saved to Firestore!");
 
-    setTimeout(() => {
-        profileMessage.textContent = "";
-    }, 4000);
-
+    } catch (error) {
+        console.error(error);
+        showMessage(profileMessage, "Could not save profile.", true);
+    }
 });
 
-
-// Initialize
-
-loadProfile();
-
-console.log("Antony Nganda Admin Dashboard initialized.");
-// ============================
+// =============================================
 // PROJECT MANAGEMENT
-// ============================
+// =============================================
 
 const projectForm = document.getElementById("projectForm");
 
@@ -138,534 +170,391 @@ const projectDemo = document.getElementById("projectDemo");
 const projectsList = document.getElementById("projectsList");
 const projectMessage = document.getElementById("projectMessage");
 
+let currentProjects = [];
 
-// Load saved projects
+onSnapshot(projectsRef, snapshot => {
 
-function getProjects() {
+    currentProjects = snapshot.docs.map(item => ({
+        id: item.id,
+        ...item.data()
+    }));
 
-    try {
-        return JSON.parse(localStorage.getItem("antonyProjects")) || [];
-    } catch (error) {
-        return [];
-    }
+    displayProjects();
 
-}
-
-
-// Save projects
-
-function saveProjects(projects) {
-
-    localStorage.setItem(
-        "antonyProjects",
-        JSON.stringify(projects)
-    );
-
-}
-
-
-// Display projects
+}, error => {
+    console.error("Projects loading error:", error);
+    showMessage(projectMessage, "Unable to load projects.", true);
+});
 
 function displayProjects() {
 
-    const projects = getProjects();
+    if (!projectsList) return;
 
     projectsList.replaceChildren();
 
-    document.getElementById("projectCount").textContent =
-        projects.length;
-
-    if (projects.length === 0) {
-
-        const empty = document.createElement("p");
-
-        empty.className = "empty-projects";
-        empty.textContent = "No projects added yet.";
-
-        projectsList.appendChild(empty);
-
-        return;
-
+    if (projectCount) {
+        projectCount.textContent = currentProjects.length;
     }
 
+    if (currentProjects.length === 0) {
+        const empty = document.createElement("p");
+        empty.textContent = "No projects added yet.";
+        empty.className = "empty-projects";
+        projectsList.appendChild(empty);
+        return;
+    }
 
-    projects.forEach((project, index) => {
+    currentProjects.forEach(project => {
 
         const card = document.createElement("div");
-
         card.className = "project-item";
 
-
-        // Project title
-
         const title = document.createElement("h3");
-
-        title.textContent = project.name;
-
+        title.textContent = project.name || "";
         card.appendChild(title);
 
-
-        // Description
-
         const description = document.createElement("p");
-
-        description.textContent = project.description;
-
+        description.textContent = project.description || "";
         card.appendChild(description);
 
-
-        // Technologies
-
         const techContainer = document.createElement("div");
-
         techContainer.className = "project-tech";
 
-        project.technologies.split(",").forEach(tech => {
+        (project.technologies || "").split(",").forEach(tech => {
+            if (!tech.trim()) return;
 
             const tag = document.createElement("span");
-
             tag.className = "tech-tag";
             tag.textContent = tech.trim();
 
             techContainer.appendChild(tag);
-
         });
 
         card.appendChild(techContainer);
 
-
-        // Links
-
         const links = document.createElement("div");
-
         links.className = "project-links";
 
-
         if (project.github) {
-
-            const githubLink = document.createElement("a");
-
-            githubLink.href = project.github;
-            githubLink.textContent = "GitHub";
-            githubLink.target = "_blank";
-            githubLink.rel = "noopener noreferrer";
-
-            links.appendChild(githubLink);
-
+            const link = document.createElement("a");
+            link.href = project.github;
+            link.textContent = "GitHub";
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            links.appendChild(link);
         }
 
-
         if (project.demo) {
-
-            const demoLink = document.createElement("a");
-
-            demoLink.href = project.demo;
-            demoLink.textContent = "Live Demo";
-            demoLink.target = "_blank";
-            demoLink.rel = "noopener noreferrer";
-
-            links.appendChild(demoLink);
-
+            const link = document.createElement("a");
+            link.href = project.demo;
+            link.textContent = "Live Demo";
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            links.appendChild(link);
         }
 
         card.appendChild(links);
 
-
-        // Delete button
-
         const deleteButton = document.createElement("button");
-
         deleteButton.className = "delete-project";
         deleteButton.textContent = "Delete Project";
 
-        deleteButton.addEventListener("click", () => {
+        deleteButton.addEventListener("click", async () => {
 
-            const confirmed = confirm(
-                "Are you sure you want to delete this project?"
-            );
+            if (!confirm("Are you sure you want to delete this project?")) {
+                return;
+            }
 
-            if (!confirmed) return;
-
-            const updatedProjects = getProjects();
-
-            updatedProjects.splice(index, 1);
-
-            saveProjects(updatedProjects);
-
-            displayProjects();
-
+            try {
+                await deleteDoc(doc(projectsRef, project.id));
+                showMessage(projectMessage, "Project deleted successfully!");
+            } catch (error) {
+                console.error(error);
+                showMessage(projectMessage, "Could not delete project.", true);
+            }
         });
 
-
         card.appendChild(deleteButton);
-
         projectsList.appendChild(card);
-
     });
-
 }
-
 
 // Add project
 
-projectForm.addEventListener("submit", function(event) {
+projectForm?.addEventListener("submit", async event => {
 
     event.preventDefault();
 
-
     const project = {
-
         name: projectName.value.trim(),
-
         description: projectDescription.value.trim(),
-
         technologies: projectTech.value.trim(),
-
         github: projectGithub.value.trim(),
-
-        demo: projectDemo.value.trim()
-
+        demo: projectDemo.value.trim(),
+        createdAt: new Date().toISOString()
     };
 
+    if (!project.name || !project.description) {
+        showMessage(projectMessage, "Enter a project name and description.", true);
+        return;
+    }
 
-    // Save new project
+    try {
+        await addDoc(projectsRef, project);
 
-    const projects = getProjects();
+        projectForm.reset();
 
-    projects.push(project);
+        showMessage(projectMessage, "Project saved to Firestore!");
 
-    saveProjects(projects);
-
-
-    // Reset form
-
-    projectForm.reset();
-
-
-    // Refresh projects
-
-    displayProjects();
-
-
-    // Success message
-
-    projectMessage.textContent =
-        "Project added successfully!";
-
-    setTimeout(() => {
-
-        projectMessage.textContent = "";
-
-    }, 4000);
-
+    } catch (error) {
+        console.error(error);
+        showMessage(projectMessage, "Could not save project.", true);
+    }
 });
 
-
-// Initialize project manager
-
-displayProjects();
-// ============================
+// =============================================
 // SKILLS MANAGEMENT
-// ============================
+// =============================================
 
 const skillForm = document.getElementById("skillForm");
 
 const skillNameInput = document.getElementById("skillName");
-
 const skillCategoryInput = document.getElementById("skillCategory");
 
 const skillsList = document.getElementById("skillsList");
-
 const skillMessage = document.getElementById("skillMessage");
 
+let currentSkills = [];
 
-// Load skills from browser storage
+onSnapshot(skillsRef, snapshot => {
 
-function getSkills() {
-
-    try {
-        return JSON.parse(localStorage.getItem("antonySkills")) || [];
-    } catch (error) {
-        return [];
-    }
-
-}
-
-
-// Save skills
-
-function saveSkills(skills) {
-
-    localStorage.setItem(
-        "antonySkills",
-        JSON.stringify(skills)
-    );
-
-}
-
-
-// Display skills
-
-function displaySkills() {
-
-    const skills = getSkills();
-
-    skillsList.replaceChildren();
-
-    document.getElementById("skillCount").textContent =
-        skills.length;
-
-
-    if (skills.length === 0) {
-
-        const empty = document.createElement("p");
-
-        empty.className = "empty-projects";
-
-        empty.textContent = "No skills added yet.";
-
-        skillsList.appendChild(empty);
-
-        return;
-
-    }
-
-
-    skills.forEach((skill, index) => {
-
-        const card = document.createElement("div");
-
-        card.className = "skill-item";
-
-
-        // Skill information
-
-        const info = document.createElement("div");
-
-        info.className = "skill-info";
-
-
-        const name = document.createElement("h3");
-
-        name.textContent = skill.name;
-
-
-        const category = document.createElement("span");
-
-        category.className = "skill-category";
-
-        category.textContent = skill.category;
-
-
-        info.appendChild(name);
-
-        info.appendChild(category);
-
-
-        // Delete skill button
-
-        const deleteButton = document.createElement("button");
-
-        deleteButton.className = "delete-skill";
-
-        deleteButton.textContent = "Delete";
-
-
-        deleteButton.addEventListener("click", () => {
-
-            if (!confirm("Delete this skill?")) return;
-
-            const updatedSkills = getSkills();
-
-            updatedSkills.splice(index, 1);
-
-            saveSkills(updatedSkills);
-
-            displaySkills();
-
-        });
-
-
-        card.appendChild(info);
-
-        card.appendChild(deleteButton);
-
-        skillsList.appendChild(card);
-
-    });
-
-}
-
-
-// Add new skill
-
-skillForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-
-    const name = skillNameInput.value.trim();
-
-    const category = skillCategoryInput.value;
-
-
-    if (!name || !category) return;
-
-
-    const skills = getSkills();
-
-
-    // Prevent duplicate skill names
-
-    const exists = skills.some(skill =>
-        skill.name.toLowerCase() === name.toLowerCase()
-    );
-
-
-    if (exists) {
-
-        skillMessage.textContent = "This skill already exists.";
-
-        return;
-
-    }
-
-
-    skills.push({
-
-        name: name,
-
-        category: category
-
-    });
-
-
-    saveSkills(skills);
-
-
-    skillForm.reset();
+    currentSkills = snapshot.docs.map(item => ({
+        id: item.id,
+        ...item.data()
+    }));
 
     displaySkills();
 
-
-    skillMessage.textContent = "Skill added successfully!";
-
-
-    setTimeout(() => {
-
-        skillMessage.textContent = "";
-
-    }, 4000);
-
+}, error => {
+    console.error("Skills loading error:", error);
+    showMessage(skillMessage, "Unable to load skills.", true);
 });
 
+function displaySkills() {
 
-// Initialize skills manager
+    if (!skillsList) return;
 
-displaySkills();
-// ============================
-// CV MANAGER
-// ============================
+    skillsList.replaceChildren();
 
-const cvFileInput = document.getElementById("cvFile");
-
-const cvMessage = document.getElementById("cvMessage");
-
-const cvFilePreview = document.getElementById("cvFilePreview");
-
-
-cvFileInput.addEventListener("change", function() {
-
-    cvMessage.textContent = "";
-
-    cvFilePreview.replaceChildren();
-
-    const file = cvFileInput.files[0];
-
-    if (!file) return;
-
-
-    // Validate PDF selection
-
-    if (
-        file.type !== "application/pdf" ||
-        !file.name.toLowerCase().endsWith(".pdf")
-    ) {
-
-        cvMessage.textContent = "Please select a PDF file.";
-
-        cvFileInput.value = "";
-
-        return;
-
+    if (skillCount) {
+        skillCount.textContent = currentSkills.length;
     }
 
+    if (currentSkills.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "empty-projects";
+        empty.textContent = "No skills added yet.";
+        skillsList.appendChild(empty);
+        return;
+    }
 
-    // Preview selected file information
+    currentSkills.forEach(skill => {
 
-    const preview = document.createElement("div");
+        const card = document.createElement("div");
+        card.className = "skill-item";
 
-    preview.className = "cv-file-preview";
+        const info = document.createElement("div");
+        info.className = "skill-info";
 
+        const name = document.createElement("h3");
+        name.textContent = skill.name || "";
 
-    const title = document.createElement("h3");
+        const category = document.createElement("span");
+        category.className = "skill-category";
+        category.textContent = skill.category || "";
 
-    title.textContent = "Selected CV";
+        info.appendChild(name);
+        info.appendChild(category);
 
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-skill";
+        deleteButton.textContent = "Delete";
 
-    const filename = document.createElement("p");
+        deleteButton.addEventListener("click", async () => {
 
-    filename.textContent = "Filename: " + file.name;
+            if (!confirm("Delete this skill?")) return;
 
+            try {
+                await deleteDoc(doc(skillsRef, skill.id));
+                showMessage(skillMessage, "Skill deleted successfully!");
+            } catch (error) {
+                console.error(error);
+                showMessage(skillMessage, "Could not delete skill.", true);
+            }
+        });
 
-    const filesize = document.createElement("p");
+        card.appendChild(info);
+        card.appendChild(deleteButton);
 
-    filesize.textContent =
-        "Size: " + (file.size / 1024).toFixed(1) + " KB";
+        skillsList.appendChild(card);
+    });
+}
 
+// Add skill
 
-    preview.appendChild(title);
+skillForm?.addEventListener("submit", async event => {
 
-    preview.appendChild(filename);
+    event.preventDefault();
 
-    preview.appendChild(filesize);
+    const name = skillNameInput.value.trim();
+    const category = skillCategoryInput.value;
 
+    if (!name || !category) return;
 
-    cvFilePreview.appendChild(preview);
+    const exists = currentSkills.some(skill =>
+        (skill.name || "").toLowerCase() === name.toLowerCase()
+    );
 
+    if (exists) {
+        showMessage(skillMessage, "This skill already exists.", true);
+        return;
+    }
 
-    cvMessage.textContent =
-        "PDF selected for preview. It has not been published.";
+    try {
 
+        await addDoc(skillsRef, {
+            name,
+            category,
+            createdAt: new Date().toISOString()
+        });
+
+        skillForm.reset();
+
+        showMessage(skillMessage, "Skill saved to Firestore!");
+
+    } catch (error) {
+        console.error(error);
+        showMessage(skillMessage, "Could not save skill.", true);
+    }
 });
 
-// ============================
+// =============================================
+// CONTACT MANAGEMENT
+// =============================================
+
+const contactForm = document.getElementById("contactForm");
+
+const contactEmail = document.getElementById("contactEmail");
+const contactPhone = document.getElementById("contactPhone");
+const contactGithub = document.getElementById("contactGithub");
+const contactLinkedin = document.getElementById("contactLinkedin");
+
+const contactMessage = document.getElementById("contactMessage");
+const contactPreview = document.getElementById("contactPreview");
+
+const defaultContact = {
+    email: "antonynganda563@gmail.com",
+    phone: "",
+    github: "https://github.com/antonynganda",
+    linkedin: "https://www.linkedin.com/in/antony-nganda-94b819296"
+};
+
+function displayContactInfo(contact) {
+
+    if (!contactPreview) return;
+
+    contactPreview.replaceChildren();
+
+    const entries = [
+        { label: "Email", value: contact.email, icon: "fa-envelope" },
+        { label: "Phone", value: contact.phone, icon: "fa-phone" },
+        { label: "GitHub", value: contact.github, icon: "fa-brands fa-github" },
+        { label: "LinkedIn", value: contact.linkedin, icon: "fa-brands fa-linkedin" }
+    ];
+
+    entries.forEach(item => {
+
+        if (!item.value) return;
+
+        const card = document.createElement("div");
+        card.className = "contact-preview-item";
+
+        const icon = document.createElement("i");
+        icon.className = item.icon;
+
+        const details = document.createElement("div");
+
+        const heading = document.createElement("h3");
+        heading.textContent = item.label;
+
+        const value = document.createElement("p");
+        value.textContent = item.value;
+
+        details.appendChild(heading);
+        details.appendChild(value);
+
+        card.appendChild(icon);
+        card.appendChild(details);
+
+        contactPreview.appendChild(card);
+    });
+}
+
+// Load contact information
+
+onSnapshot(contactRef, snapshot => {
+
+    const contact = snapshot.exists()
+        ? snapshot.data()
+        : defaultContact;
+
+    if (contactEmail) contactEmail.value = contact.email || "";
+    if (contactPhone) contactPhone.value = contact.phone || "";
+    if (contactGithub) contactGithub.value = contact.github || "";
+    if (contactLinkedin) contactLinkedin.value = contact.linkedin || "";
+
+    displayContactInfo(contact);
+
+}, error => {
+    console.error("Contact loading error:", error);
+    showMessage(contactMessage, "Unable to load contact information.", true);
+});
+
+// Save contact information
+
+contactForm?.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const contact = {
+        email: contactEmail.value.trim(),
+        phone: contactPhone.value.trim(),
+        github: contactGithub.value.trim(),
+        linkedin: contactLinkedin.value.trim(),
+        updatedAt: new Date().toISOString()
+    };
+
+    try {
+
+        await setDoc(contactRef, contact);
+
+        showMessage(contactMessage, "Contact information saved to Firestore!");
+
+    } catch (error) {
+        console.error(error);
+        showMessage(contactMessage, "Could not save contact information.", true);
+    }
+});
+
+// =============================================
 // PROFILE IMAGE PREVIEW
-// ============================
-// ============================
-// PROFILE IMAGE SYNCHRONIZATION
-// ============================
-// ============================
-// PROFILE IMAGE SYNCHRONIZATION
-// ============================
+// =============================================
 
-const profileImageFile =
-    document.getElementById("profileImageFile");
+const profileImageFile = document.getElementById("profileImageFile");
+const overviewProfileImage = document.getElementById("overviewProfileImage");
+const imageMessage = document.getElementById("imageMessage");
 
-const overviewProfileImage =
-    document.getElementById("overviewProfileImage");
-
-const imageMessage =
-    document.getElementById("imageMessage");
-
-
-if (
-    profileImageFile &&
-    overviewProfileImage &&
-    imageMessage
-) {
-
-    // Restore saved image
+if (profileImageFile && overviewProfileImage && imageMessage) {
 
     const savedImage = localStorage.getItem("antonyProfileImage");
 
@@ -673,10 +562,7 @@ if (
         overviewProfileImage.src = savedImage;
     }
 
-
-    // Select new image
-
-    profileImageFile.addEventListener("change", function(event) {
+    profileImageFile.addEventListener("change", event => {
 
         const file = event.target.files[0];
 
@@ -684,339 +570,92 @@ if (
 
         if (!file) return;
 
-
         if (!file.type.startsWith("image/")) {
-
-            imageMessage.textContent =
-                "Please select a valid image.";
-
+            showMessage(imageMessage, "Please select a valid image.", true);
             profileImageFile.value = "";
-
             return;
-
         }
-
 
         if (file.size > 2 * 1024 * 1024) {
-
-            imageMessage.textContent =
-                "Image must be smaller than 2 MB.";
-
+            showMessage(imageMessage, "Image must be smaller than 2 MB.", true);
             profileImageFile.value = "";
-
             return;
-
         }
-
 
         const reader = new FileReader();
 
-
-        reader.onload = function() {
+        reader.onload = () => {
 
             try {
 
-                localStorage.setItem(
-                    "antonyProfileImage",
-                    reader.result
-                );
-
-                // Update ONLY the top profile image
+                localStorage.setItem("antonyProfileImage", reader.result);
 
                 overviewProfileImage.src = reader.result;
 
-                imageMessage.textContent =
-                    "Profile picture updated successfully!";
+                showMessage(imageMessage, "Image saved in this browser only.");
 
             } catch (error) {
-
-                imageMessage.textContent =
-                    "Unable to save image. Try a smaller image.";
-
+                showMessage(imageMessage, "Unable to save image.", true);
             }
-
         };
-
-
-        reader.onerror = function() {
-
-            imageMessage.textContent =
-                "Unable to read this image.";
-
-        };
-
 
         reader.readAsDataURL(file);
-
     });
-
 }
 
-// ============================
-// CONTACT MANAGEMENT
-// ============================
+// =============================================
+// CV PDF PREVIEW
+// =============================================
 
-const contactForm = document.getElementById("contactForm");
+const cvFileInput = document.getElementById("cvFile");
+const cvMessage = document.getElementById("cvMessage");
+const cvFilePreview = document.getElementById("cvFilePreview");
 
-const contactEmail = document.getElementById("contactEmail");
+if (cvFileInput && cvMessage && cvFilePreview) {
 
-const contactPhone = document.getElementById("contactPhone");
+    cvFileInput.addEventListener("change", () => {
 
-const contactGithub = document.getElementById("contactGithub");
+        cvMessage.textContent = "";
+        cvFilePreview.replaceChildren();
 
-const contactLinkedin = document.getElementById("contactLinkedin");
+        const file = cvFileInput.files[0];
 
-const contactMessage = document.getElementById("contactMessage");
-
-const contactPreview = document.getElementById("contactPreview");
-
-
-// Default contact information
-
-const defaultContact = {
-
-    email: "antonynganda563@gmail.com",
-
-    phone: "",
-
-    github: "https://github.com/antonynganda",
-
-    linkedin: "https://www.linkedin.com/in/antony-nganda-94b819296/"
-
-};
-
-
-// Load saved contact information
-
-function getContactInfo() {
-
-    try {
-
-        const saved = localStorage.getItem("antonyContact");
-
-        return saved ? JSON.parse(saved) : defaultContact;
-
-    } catch (error) {
-
-        return defaultContact;
-
-    }
-
-}
-
-
-// Display contact preview
-
-function displayContactInfo() {
-
-    const contact = getContactInfo();
-
-    contactPreview.replaceChildren();
-
-
-    const entries = [
-
-        {
-            label: "Email",
-            value: contact.email,
-            icon: "fa-envelope"
-        },
-
-        {
-            label: "Phone",
-            value: contact.phone,
-            icon: "fa-phone"
-        },
-
-        {
-            label: "GitHub",
-            value: contact.github,
-            icon: "fa-brands fa-github"
-        },
-
-        {
-            label: "LinkedIn",
-            value: contact.linkedin,
-            icon: "fa-brands fa-linkedin"
-        }
-
-    ];
-
-
-    entries.forEach(item => {
-
-        if (!item.value) return;
-
-
-        const card = document.createElement("div");
-
-        card.className = "contact-preview-item";
-
-
-        const icon = document.createElement("i");
-
-        icon.className = item.icon;
-
-
-        const details = document.createElement("div");
-
-
-        const heading = document.createElement("h3");
-
-        heading.textContent = item.label;
-
-
-        const value = document.createElement("p");
-
-        value.textContent = item.value;
-
-
-        details.appendChild(heading);
-
-        details.appendChild(value);
-
-
-        card.appendChild(icon);
-
-        card.appendChild(details);
-
-
-        contactPreview.appendChild(card);
-
-    });
-
-}
-
-
-// Load data into form
-
-function loadContactForm() {
-
-    const contact = getContactInfo();
-
-    contactEmail.value = contact.email || "";
-
-    contactPhone.value = contact.phone || "";
-
-    contactGithub.value = contact.github || "";
-
-    contactLinkedin.value = contact.linkedin || "";
-
-}
-
-
-// Save contact information
-
-contactForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-
-    const contact = {
-
-        email: contactEmail.value.trim(),
-
-        phone: contactPhone.value.trim(),
-
-        github: contactGithub.value.trim(),
-
-        linkedin: contactLinkedin.value.trim()
-
-    };
-
-
-    localStorage.setItem(
-        "antonyContact",
-        JSON.stringify(contact)
-    );
-
-
-    displayContactInfo();
-
-
-    contactMessage.textContent =
-        "Contact information saved successfully!";
-
-
-    setTimeout(() => {
-
-        contactMessage.textContent = "";
-
-    }, 4000);
-
-});
-
-
-// Initialize contact manager
-
-loadContactForm();
-
-displayContactInfo();
-
-// ==============================
-// RESPONSIVE SIDEBAR FIX
-// ==============================
-
-const sidebar = document.getElementById("sidebar");
-const sidebarBackdrop = document.getElementById("sidebarBackdrop");
-const menuToggle = document.getElementById("menuBtn");
-
-if (sidebar && menuToggle) {
-
-    function openSidebar() {
-        sidebar.classList.add("active");
-        sidebar.classList.add("open");
-
-        if (sidebarBackdrop) {
-            sidebarBackdrop.classList.add("active");
-        }
-    }
-
-    function closeSidebar() {
-        sidebar.classList.remove("active");
-        sidebar.classList.remove("open");
-
-        if (sidebarBackdrop) {
-            sidebarBackdrop.classList.remove("active");
-        }
-    }
-
-    menuToggle.addEventListener("click", function(event) {
-        event.stopPropagation();
+        if (!file) return;
 
         if (
-            sidebar.classList.contains("active") ||
-            sidebar.classList.contains("open")
+            file.type !== "application/pdf" ||
+            !file.name.toLowerCase().endsWith(".pdf")
         ) {
-            closeSidebar();
-        } else {
-            openSidebar();
-        }
-    });
-
-    if (sidebarBackdrop) {
-        sidebarBackdrop.addEventListener("click", closeSidebar);
-    }
-
-    // Close sidebar when navigation links are clicked
-    sidebar.querySelectorAll("nav a").forEach(link => {
-        link.addEventListener("click", closeSidebar);
-    });
-
-    // Close sidebar when clicking outside
-    document.addEventListener("click", function(event) {
-
-        if (
-            window.innerWidth <= 768 &&
-            sidebar.classList.contains("active") &&
-            !sidebar.contains(event.target) &&
-            !menuToggle.contains(event.target)
-        ) {
-            closeSidebar();
+            showMessage(cvMessage, "Please select a PDF file.", true);
+            cvFileInput.value = "";
+            return;
         }
 
-    });
+        const preview = document.createElement("div");
+        preview.className = "cv-file-preview";
 
+        const title = document.createElement("h3");
+        title.textContent = "Selected CV";
+
+        const filename = document.createElement("p");
+        filename.textContent = "Filename: " + file.name;
+
+        const filesize = document.createElement("p");
+        filesize.textContent = "Size: " + (file.size / 1024).toFixed(1) + " KB";
+
+        preview.appendChild(title);
+        preview.appendChild(filename);
+        preview.appendChild(filesize);
+
+        cvFilePreview.appendChild(preview);
+
+        showMessage(cvMessage, "PDF selected. It has not been uploaded.");
+    });
 }
 
-console.log("Admin Dashboard JavaScript loaded successfully.");
+// =============================================
+// DASHBOARD INITIALIZATION
+// =============================================
+
+console.log("Antony Nganda Firestore Admin Dashboard initialized.");
+    
