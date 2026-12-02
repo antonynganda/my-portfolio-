@@ -98,6 +98,10 @@ function showMessage(element, message, isError = false) {
 // PROFILE MANAGEMENT
 // =============================================
 
+// =============================================
+// PROFILE MANAGEMENT - FIXED
+// =============================================
+
 const profileForm = document.getElementById("profileForm");
 
 const adminName = document.getElementById("adminName");
@@ -114,9 +118,9 @@ const defaultProfile = {
     bio: "BSc Computer Science graduate from Chuka University."
 };
 
-// Load profile in real time
-
+// Load saved profile
 onSnapshot(profileRef, snapshot => {
+
     const profile = snapshot.exists()
         ? snapshot.data()
         : defaultProfile;
@@ -131,9 +135,9 @@ onSnapshot(profileRef, snapshot => {
     showMessage(profileMessage, "Unable to load profile.", true);
 });
 
-// Save profile
-
+// Save updated profile
 profileForm?.addEventListener("submit", async event => {
+
     event.preventDefault();
 
     const profile = {
@@ -145,13 +149,23 @@ profileForm?.addEventListener("submit", async event => {
     };
 
     try {
+
         await setDoc(profileRef, profile);
 
-        showMessage(profileMessage, "Profile saved to Firestore!");
+        showMessage(
+            profileMessage,
+            "Profile updated successfully!"
+        );
 
     } catch (error) {
-        console.error(error);
-        showMessage(profileMessage, "Could not save profile.", true);
+
+        console.error("Profile save error:", error);
+
+        showMessage(
+            profileMessage,
+            "Profile update failed: " + error.message,
+            true
+        );
     }
 });
 
