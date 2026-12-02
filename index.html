@@ -400,7 +400,45 @@
         typeEffect();
 
     </script>
+    
+<script type="module">
+    import { db } from "./firebase-config.js";
 
+    import {
+        doc,
+        onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+    // Connect to the saved administrator profile
+    const profileRef = doc(db, "portfolio", "profile");
+
+    const heroBio = document.getElementById("heroBio");
+    const aboutBio = document.getElementById("aboutBio");
+
+    // Listen for profile changes in real time
+    onSnapshot(profileRef, (snapshot) => {
+
+        if (!snapshot.exists()) {
+            console.log("No profile information found.");
+            return;
+        }
+
+        const profile = snapshot.data();
+
+        if (profile.bio) {
+            if (heroBio) {
+                heroBio.textContent = profile.bio;
+            }
+
+            if (aboutBio) {
+                aboutBio.textContent = profile.bio;
+            }
+        }
+
+    }, (error) => {
+        console.error("Unable to load profile:", error);
+    });
+</script>
 </body>
               </html>
               
