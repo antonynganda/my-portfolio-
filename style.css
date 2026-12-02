@@ -472,3 +472,7 @@ footer p {
         grid-template-columns: 1fr;
     }
   }
+#aboutBio {
+    white-space: pre-line;
+    line-height: 1.8;
+}
